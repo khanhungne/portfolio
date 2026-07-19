@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { PageTransition } from "@/components/common/PageTransition";
+import {
+  PreferencesProvider,
+  T,
+} from "@/components/common/PreferencesProvider";
 import { personalInfo, siteConfig } from "@/data/personal";
 import "./globals.css";
 
@@ -68,12 +72,18 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   };
 
   return (
-    <html lang="en" className={`${manrope.variable} ${cormorant.variable}`}>
+    <html
+      lang="en"
+      data-site-theme="dark"
+      className={`${manrope.variable} ${cormorant.variable}`}
+    >
       <body>
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-        <PageTransition>{children}</PageTransition>
+        <PreferencesProvider>
+          <a className="skip-link" href="#main-content">
+            <T text="Skip to content" />
+          </a>
+          <PageTransition>{children}</PageTransition>
+        </PreferencesProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}

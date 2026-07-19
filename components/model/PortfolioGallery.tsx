@@ -5,6 +5,7 @@ import { Expand } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import { ImageLightbox } from "@/components/model/ImageLightbox";
+import { usePreferences } from "@/components/common/PreferencesProvider";
 import {
   galleryCategories,
   galleryImages,
@@ -43,6 +44,7 @@ export function PortfolioGallery() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const reducedMotion = useReducedMotion();
+  const { translate } = usePreferences();
 
   const visibleImages = useMemo(
     () =>
@@ -59,7 +61,10 @@ export function PortfolioGallery() {
 
   return (
     <>
-      <div className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-y border-black/12 py-4" aria-label="Gallery filter">
+      <div
+        className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-y border-black/12 py-4"
+        aria-label={translate("Gallery filter")}
+      >
         {galleryCategories.map((category) => (
           <button
             key={category}
@@ -74,7 +79,7 @@ export function PortfolioGallery() {
               setActiveIndex(null);
             }}
           >
-            {category}
+            {translate(category)}
             <span
               className={cn(
                 "absolute inset-x-0 bottom-0 h-px bg-current transition-transform",
@@ -108,7 +113,7 @@ export function PortfolioGallery() {
                   triggerRef.current = event.currentTarget;
                   setActiveIndex(index);
                 }}
-                aria-label={`Open ${image.category} image: ${image.caption}`}
+                aria-label={`${translate("Open")} ${translate(image.category)} ${translate("image")}: ${translate(image.caption)}`}
               >
                 <Image
                   src={image.src}
@@ -123,14 +128,14 @@ export function PortfolioGallery() {
                 </span>
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-4 pb-4 pt-16 text-left text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <span className="block text-xs font-semibold uppercase tracking-[0.12em]">{image.category}</span>
-                  <span className="mt-1 block text-xs text-white/70">{image.caption}</span>
+                  <span className="mt-1 block text-xs text-white/70">{translate(image.caption)}</span>
                 </span>
               </button>
               <figcaption className="mt-3 flex items-center justify-between gap-4">
                 <span className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-black/42">
-                  {String(index + 1).padStart(2, "0")} · {image.category}
+                  {String(index + 1).padStart(2, "0")} · {translate(image.category)}
                 </span>
-                <span className="text-xs text-black/50">{image.caption}</span>
+                <span className="text-xs text-black/50">{translate(image.caption)}</span>
               </figcaption>
             </motion.figure>
           ))}

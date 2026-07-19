@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { GalleryImage } from "@/data/model";
+import { usePreferences } from "@/components/common/PreferencesProvider";
 
 type ImageLightboxProps = {
   images: GalleryImage[];
@@ -23,6 +24,7 @@ export function ImageLightbox({
   const touchStartX = useRef<number | null>(null);
   const [direction, setDirection] = useState(0);
   const reducedMotion = useReducedMotion();
+  const { translate } = usePreferences();
   const image = activeIndex === null ? null : images[activeIndex];
 
   const goTo = (index: number, nextDirection: number) => {
@@ -55,13 +57,13 @@ export function ImageLightbox({
     <AnimatePresence>
       {image && activeIndex !== null ? (
         <motion.div
-          className="fixed inset-0 z-[100] grid bg-black/95 p-4 text-white md:p-7"
+          className="theme-static-dark fixed inset-0 z-[100] grid bg-black/95 p-4 text-white md:p-7"
           initial={reducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           role="dialog"
           aria-modal="true"
-          aria-label={`${image.category}: ${image.caption}`}
+          aria-label={`${translate(image.category)}: ${translate(image.caption)}`}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) onClose();
           }}
@@ -83,14 +85,16 @@ export function ImageLightbox({
               <p className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-white/50">
                 {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
               </p>
-              <p className="mt-1 text-xs uppercase tracking-[0.13em]">{image.category}</p>
+              <p className="mt-1 text-xs uppercase tracking-[0.13em]">
+                {translate(image.category)}
+              </p>
             </div>
             <button
               ref={closeButtonRef}
               type="button"
               className="pointer-events-auto grid size-12 place-items-center border border-white/30 bg-black/25 transition-colors hover:bg-white hover:text-black"
               onClick={onClose}
-              aria-label="Close image"
+              aria-label={translate("Close image")}
             >
               <X aria-hidden="true" size={20} />
             </button>
@@ -120,13 +124,13 @@ export function ImageLightbox({
           </div>
 
           <div className="pointer-events-none absolute inset-x-4 bottom-5 z-20 flex items-end justify-between md:inset-x-7">
-            <p className="max-w-xs text-xs text-white/55">{image.caption}</p>
+            <p className="max-w-xs text-xs text-white/55">{translate(image.caption)}</p>
             <div className="flex gap-2">
               <button
                 type="button"
                 className="pointer-events-auto grid size-12 place-items-center border border-white/30 bg-black/25 transition-colors hover:bg-white hover:text-black"
                 onClick={() => goTo(activeIndex - 1, -1)}
-                aria-label="Previous image"
+                aria-label={translate("Previous image")}
               >
                 <ChevronLeft aria-hidden="true" size={20} />
               </button>
@@ -134,7 +138,7 @@ export function ImageLightbox({
                 type="button"
                 className="pointer-events-auto grid size-12 place-items-center border border-white/30 bg-black/25 transition-colors hover:bg-white hover:text-black"
                 onClick={() => goTo(activeIndex + 1, 1)}
-                aria-label="Next image"
+                aria-label={translate("Next image")}
               >
                 <ChevronRight aria-hidden="true" size={20} />
               </button>

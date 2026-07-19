@@ -1,5 +1,6 @@
 import { BarChart3, Landmark, PenLine } from "lucide-react";
 import type { ProjectVisual as ProjectVisualType } from "@/data/projects";
+import { T } from "@/components/common/PreferencesProvider";
 import { cn } from "@/lib/utils";
 
 export function ProjectVisual({
@@ -13,7 +14,7 @@ export function ProjectVisual({
     return (
       <div
         className={cn(
-          "relative grid h-full min-h-64 grid-cols-[0.8fr_1.2fr] overflow-hidden bg-[#e9edf2] p-5 text-[#101319]",
+          "theme-static-art relative grid h-full min-h-64 grid-cols-[0.8fr_1.2fr] overflow-hidden bg-[#e9edf2] p-5 text-[#101319]",
           large && "min-h-[28rem] p-8",
         )}
         aria-label="Abstract banking platform interface mockup"
@@ -22,7 +23,9 @@ export function ProjectVisual({
         <div className="border-r border-black/10 pr-4">
           <div className="flex items-center gap-2">
             <Landmark size={16} strokeWidth={1.6} />
-            <span className="font-mono text-[0.55rem] uppercase tracking-widest">Open banking</span>
+            <span className="font-mono text-[0.55rem] uppercase tracking-widest">
+              <T text="Open banking" />
+            </span>
           </div>
           <div className="mt-10 space-y-3">
             {["Overview", "Transfers", "Payroll", "History"].map((item, index) => (
@@ -33,7 +36,7 @@ export function ProjectVisual({
                   index === 0 ? "border-blue-500 text-blue-600" : "border-black/10 text-black/45",
                 )}
               >
-                <span>{item}</span>
+                <span><T text={item} /></span>
                 <span>0{index + 1}</span>
               </div>
             ))}
@@ -42,8 +45,12 @@ export function ProjectVisual({
         <div className="pl-5">
           <div className="flex items-start justify-between">
             <div>
-              <p className="font-mono text-[0.5rem] uppercase tracking-wider text-black/45">Transaction flow</p>
-              <p className="mt-1 text-lg font-semibold tracking-[-0.04em]">24/7 transfers</p>
+              <p className="font-mono text-[0.5rem] uppercase tracking-wider text-black/45">
+                <T text="Transaction flow" />
+              </p>
+              <p className="mt-1 text-lg font-semibold tracking-[-0.04em]">
+                <T text="24/7 transfers" />
+              </p>
             </div>
             <span className="size-2 bg-blue-500" />
           </div>
@@ -59,7 +66,9 @@ export function ProjectVisual({
           </div>
           <div className="mt-3 flex items-center gap-2 border border-black/10 bg-white p-3">
             <BarChart3 size={15} />
-            <span className="font-mono text-[0.5rem] uppercase tracking-wider">Validated · realtime</span>
+            <span className="font-mono text-[0.5rem] uppercase tracking-wider">
+              <T text="Validated · realtime" />
+            </span>
           </div>
         </div>
       </div>
@@ -70,7 +79,7 @@ export function ProjectVisual({
     return (
       <div
         className={cn(
-          "relative h-full min-h-64 overflow-hidden bg-[#dfe8f7] p-5 text-[#0d1c31]",
+          "theme-static-art relative h-full min-h-64 overflow-hidden bg-[#dfe8f7] p-5 text-[#0d1c31]",
           large && "min-h-[28rem] p-8",
         )}
         aria-label="Responsive landing page mockup"
@@ -89,7 +98,7 @@ export function ProjectVisual({
           <div className="grid h-[80%] grid-cols-[1.15fr_0.85fr] items-center gap-4">
             <div>
               <p className="max-w-[10rem] text-[clamp(1.4rem,3vw,2.6rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
-                Work, made clear.
+                <T text="Work, made clear." />
               </p>
               <div className="mt-4 h-2 w-20 bg-blue-500" />
               <div className="mt-3 h-1 w-28 bg-black/15" />
@@ -108,7 +117,7 @@ export function ProjectVisual({
   return (
     <div
       className={cn(
-        "relative h-full min-h-64 overflow-hidden bg-[#ded9cf] p-5 text-[#1a1815]",
+        "theme-static-art relative h-full min-h-64 overflow-hidden bg-[#ded9cf] p-5 text-[#1a1815]",
         large && "min-h-[28rem] p-8",
       )}
       aria-label="Blog management interface mockup"
@@ -118,14 +127,16 @@ export function ProjectVisual({
         <div className="bg-[#181715] p-5 text-white">
           <PenLine size={20} strokeWidth={1.5} />
           <p className="mt-8 max-w-[8rem] text-2xl font-semibold leading-[0.95] tracking-[-0.05em]">
-            Stories in progress.
+            <T text="Stories in progress." />
           </p>
           <div className="mt-7 h-px w-full bg-white/15" />
-          <p className="mt-3 font-mono text-[0.5rem] uppercase tracking-wider text-white/50">Role based · API</p>
+          <p className="mt-3 font-mono text-[0.5rem] uppercase tracking-wider text-white/50">
+            <T text="Role based · API" />
+          </p>
         </div>
         <div className="bg-[#f8f4eb] p-4">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[0.5rem] uppercase tracking-wider">Recent posts</p>
+            <p className="font-mono text-[0.5rem] uppercase tracking-wider"><T text="Recent posts" /></p>
             <span className="grid size-6 place-items-center bg-[#181715] text-xs text-white">+</span>
           </div>
           <div className="mt-6 space-y-3">
@@ -133,8 +144,8 @@ export function ProjectVisual({
               ([title, status], index) => (
                 <div key={title} className="border-b border-black/10 pb-3">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-xs font-semibold">{title}</span>
-                    <span className="font-mono text-[0.45rem] uppercase tracking-wider text-black/40">{status}</span>
+                    <span className="text-xs font-semibold"><T text={title} /></span>
+                    <span className="font-mono text-[0.45rem] uppercase tracking-wider text-black/40"><T text={status} /></span>
                   </div>
                   <div className="mt-3 h-1 bg-black/10">
                     <span className="block h-full bg-black/40" style={{ width: `${82 - index * 18}%` }} />

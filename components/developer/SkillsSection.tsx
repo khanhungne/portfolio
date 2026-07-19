@@ -1,6 +1,7 @@
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { FadeUp, Stagger, StaggerItem } from "@/components/common/Animated";
 import { developerContent, skillGroups } from "@/data/developer";
+import { T } from "@/components/common/PreferencesProvider";
 
 export function SkillsSection() {
   return (
@@ -17,7 +18,9 @@ export function SkillsSection() {
               <StaggerItem key={group.title} className="h-full">
                 <article className="group h-full min-h-72 border-b border-r border-white/10 p-6 transition-colors hover:bg-white/[0.035]">
                   <div className="flex items-start justify-between">
-                    <h3 className="max-w-[10rem] text-lg font-semibold tracking-[-0.035em]">{group.title}</h3>
+                    <h3 className="max-w-[10rem] text-lg font-semibold tracking-[-0.035em]">
+                      <T text={group.title} />
+                    </h3>
                     <span className="font-mono text-[0.58rem] text-dev-accent">{group.index}</span>
                   </div>
                   <ul className="mt-10 space-y-3">

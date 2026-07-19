@@ -5,6 +5,7 @@ import { FadeUp } from "@/components/common/Animated";
 import { SocialLinks } from "@/components/common/SocialLinks";
 import { developerContent } from "@/data/developer";
 import { personalInfo } from "@/data/personal";
+import { T } from "@/components/common/PreferencesProvider";
 
 export function DeveloperContact() {
   return (
@@ -43,20 +44,20 @@ export function DeveloperContact() {
                 href={`mailto:${personalInfo.email}`}
                 className="inline-flex min-h-12 items-center gap-3 bg-dev-accent px-5 text-xs font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-white"
               >
-                Send email <Mail aria-hidden="true" size={15} />
+                <T text="Send email" /> <Mail aria-hidden="true" size={15} />
               </a>
               <a
                 href={personalInfo.cvPath}
                 download
                 className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-semibold uppercase tracking-[0.14em] hover:border-white"
               >
-                Download CV <Download aria-hidden="true" size={15} />
+                <T text="Download CV" /> <Download aria-hidden="true" size={15} />
               </a>
               <Link
                 href="/model"
                 className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-semibold uppercase tracking-[0.14em] hover:border-model-accent hover:text-model-accent"
               >
-                Model portfolio <ArrowUpRight aria-hidden="true" size={15} />
+                <T text="Model portfolio" /> <ArrowUpRight aria-hidden="true" size={15} />
               </Link>
             </div>
           </FadeUp>

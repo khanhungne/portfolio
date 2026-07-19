@@ -141,3 +141,9 @@ This value is used for canonical URLs, JSON-LD, `robots.txt` and `sitemap.xml`.
 - Visible focus states and semantic landmarks.
 - Descriptive image alternatives.
 - `prefers-reduced-motion` support.
+
+## Language and appearance
+
+- Use the `VI / EN` control to switch visible interface content between Vietnamese and English.
+- Use the sun/moon control to switch the entire site between light and dark themes.
+- Both preferences are saved in the browser and restored on the next visit.

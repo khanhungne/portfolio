@@ -1,3 +1,6 @@
+"use client";
+
+import { usePreferences } from "@/components/common/PreferencesProvider";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
@@ -15,6 +18,8 @@ export function SectionHeading({
   theme = "developer",
   align = "left",
 }: SectionHeadingProps) {
+  const { translate } = usePreferences();
+
   return (
     <header
       className={cn(
@@ -28,7 +33,7 @@ export function SectionHeading({
           theme === "developer" ? "text-dev-accent" : "text-model-accent",
         )}
       >
-        {eyebrow}
+        {translate(eyebrow)}
       </p>
       <h2
         className={cn(
@@ -36,11 +41,11 @@ export function SectionHeading({
           theme === "model" && "font-editorial font-medium tracking-[-0.035em]",
         )}
       >
-        {title}
+        {translate(title)}
       </h2>
       {description ? (
         <p className="mt-7 max-w-xl text-pretty text-base leading-7 text-current/65">
-          {description}
+          {translate(description)}
         </p>
       ) : null}
     </header>

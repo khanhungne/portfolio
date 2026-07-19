@@ -1,5 +1,6 @@
 import { Camera, Mail, Music2 } from "lucide-react";
 import { socialLinks } from "@/data/social";
+import { T } from "@/components/common/PreferencesProvider";
 import { cn, isExternalHref } from "@/lib/utils";
 
 const socialIcons = {
@@ -31,7 +32,7 @@ export function SocialLinks({
               aria-label={showLabels ? undefined : link.label}
             >
               <Icon aria-hidden="true" size={15} strokeWidth={1.6} />
-              {showLabels ? <span>{link.label}</span> : null}
+              {showLabels ? <span><T text={link.label} /></span> : null}
             </a>
           </li>
         );

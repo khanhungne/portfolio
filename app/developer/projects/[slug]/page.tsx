@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, LockKeyhole } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/common/Footer";
+import { PreferenceControls } from "@/components/common/PreferenceControls";
+import { T } from "@/components/common/PreferencesProvider";
 import { ProjectVisual } from "@/components/developer/ProjectVisual";
 import { getProjectBySlug, projects } from "@/data/projects";
 
@@ -46,14 +48,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/70 hover:text-dev-accent"
           >
             <ArrowLeft aria-hidden="true" size={16} />
-            Back to projects
+            <T text="Back to projects" />
           </Link>
-          <Link
-            href="/model"
-            className="font-mono text-[0.6rem] uppercase tracking-[0.15em] text-white/50 hover:text-model-accent"
-          >
-            View model portfolio
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/model"
+              className="hidden font-mono text-[0.6rem] uppercase tracking-[0.15em] text-white/50 hover:text-model-accent sm:block"
+            >
+              <T text="View model portfolio" />
+            </Link>
+            <PreferenceControls compact />
+          </div>
         </div>
       </header>
 
@@ -62,16 +67,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div>
               <p className="eyebrow text-dev-accent">
-                Case study · {project.index}
+                <T text="Case study" /> · {project.index}
               </p>
               <h1 className="mt-7 max-w-5xl text-balance text-[clamp(3.4rem,8vw,8rem)] font-semibold leading-[0.86] tracking-[-0.075em]">
                 {project.title}
               </h1>
             </div>
             <div className="border-t border-white/15 pt-6 lg:mb-2">
-              <p className="font-mono text-[0.6rem] uppercase tracking-[0.15em] text-white/40">Category / Role</p>
-              <p className="mt-3 text-lg tracking-[-0.03em]">{project.category}</p>
-              <p className="mt-1 text-sm text-white/50">{project.role}</p>
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.15em] text-white/40">
+                <T text="Category / Role" />
+              </p>
+              <p className="mt-3 text-lg tracking-[-0.03em]"><T text={project.category} /></p>
+              <p className="mt-1 text-sm text-white/50"><T text={project.role} /></p>
             </div>
           </div>
         </section>
@@ -83,21 +90,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <section className="section-space site-container">
           <div className="grid gap-14 border-t border-white/15 pt-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
             <div>
-              <p className="eyebrow text-dev-accent">Overview</p>
-              <p className="mt-7 text-pretty text-lg leading-8 text-white/65">{project.description}</p>
+              <p className="eyebrow text-dev-accent"><T text="Overview" /></p>
+              <p className="mt-7 text-pretty text-lg leading-8 text-white/65">
+                <T text={project.description} />
+              </p>
               {project.private ? (
                 <div className="mt-8 border border-white/15 p-5">
                   <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em]">
                     <LockKeyhole aria-hidden="true" size={14} />
-                    Private enterprise project
+                    <T text="Private enterprise project" />
                   </p>
-                  <p className="mt-2 text-sm text-white/48">{project.confidentialityNote}</p>
+                  <p className="mt-2 text-sm text-white/48">
+                    <T text={project.confidentialityNote ?? ""} />
+                  </p>
                 </div>
               ) : null}
             </div>
 
             <div>
-              <p className="eyebrow text-dev-accent">Selected contribution</p>
+              <p className="eyebrow text-dev-accent"><T text="Selected contribution" /></p>
               <ol className="mt-7">
                 {project.highlights.map((highlight, index) => (
                   <li
@@ -105,12 +116,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-white/12 py-5 text-sm leading-6 text-white/65"
                   >
                     <span className="font-mono text-[0.6rem] text-dev-accent">0{index + 1}</span>
-                    {highlight}
+                    <T text={highlight} />
                   </li>
                 ))}
               </ol>
               <div className="mt-10">
-                <p className="eyebrow text-white/35">Stack</p>
+                <p className="eyebrow text-white/35"><T text="Stack" /></p>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {project.stack.map((item) => (
                     <li
@@ -130,7 +141,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             className="group mt-28 flex items-end justify-between gap-6 border-y border-white/15 py-8"
           >
             <span>
-              <span className="eyebrow text-white/35">Next case study</span>
+              <span className="eyebrow text-white/35"><T text="Next case study" /></span>
               <span className="mt-3 block text-[clamp(1.8rem,4vw,4rem)] font-semibold tracking-[-0.055em]">
                 {nextProject.title}
               </span>

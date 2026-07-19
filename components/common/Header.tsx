@@ -4,6 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { PreferenceControls } from "@/components/common/PreferenceControls";
+import { usePreferences } from "@/components/common/PreferencesProvider";
 import type { NavigationItem } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +25,7 @@ export function Header({
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState(navigation[0]?.href.slice(1) ?? "");
   const reducedMotion = useReducedMotion();
+  const { translate } = usePreferences();
 
   useEffect(() => {
     const sections = navigation
@@ -67,12 +70,15 @@ export function Header({
         <Link
           href="/"
           className="relative z-50 text-sm font-semibold uppercase tracking-[0.18em] focus-visible:outline-2 focus-visible:outline-offset-4"
-          aria-label="Hung Nguyen — Home"
+          aria-label={`Hung Nguyen — ${translate("Home")}`}
         >
           Hung Nguyen
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label={`${theme} navigation`}>
+        <nav
+          className="hidden items-center gap-7 lg:flex"
+          aria-label={translate(`${theme[0].toUpperCase()}${theme.slice(1)} navigation`)}
+        >
           {navigation.map((item) => {
             const id = item.href.slice(1);
             return (
@@ -85,13 +91,14 @@ export function Header({
                   isDeveloper ? "hover:text-dev-accent" : "hover:text-model-accent",
                 )}
               >
-                {item.label}
+                {translate(item.label)}
               </a>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-3">
+          <PreferenceControls compact className="hidden sm:inline-flex" />
           <Link
             href={alternateHref}
             className={cn(
@@ -101,13 +108,13 @@ export function Header({
                 : "border-black/25 hover:border-model-accent hover:text-model-accent",
             )}
           >
-            {alternateLabel}
+            {translate(alternateLabel)}
             <ArrowUpRight aria-hidden="true" size={14} />
           </Link>
           <button
             type="button"
             className="relative z-50 grid size-11 place-items-center border border-current/20 lg:hidden"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={translate(menuOpen ? "Close menu" : "Open menu")}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((open) => !open)}
@@ -130,7 +137,12 @@ export function Header({
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <nav className="site-container" aria-label={`Mobile ${theme} navigation`}>
+            <nav
+              className="site-container"
+              aria-label={translate(
+                `Mobile ${theme} navigation`,
+              )}
+            >
               <ol>
                 {navigation.map((item, index) => (
                   <li key={item.href} className="border-b border-current/15">
@@ -139,7 +151,7 @@ export function Header({
                       onClick={() => setMenuOpen(false)}
                       className="flex min-h-16 items-center justify-between py-3 text-3xl tracking-[-0.04em]"
                     >
-                      <span>{item.label}</span>
+                      <span>{translate(item.label)}</span>
                       <span className="font-mono text-[0.65rem] tracking-widest opacity-45">
                         0{index + 1}
                       </span>
@@ -152,9 +164,10 @@ export function Header({
                 onClick={() => setMenuOpen(false)}
                 className="mt-10 inline-flex min-h-12 items-center gap-2 border border-current px-5 text-xs uppercase tracking-widest"
               >
-                {alternateLabel}
+                {translate(alternateLabel)}
                 <ArrowUpRight aria-hidden="true" size={16} />
               </Link>
+              <PreferenceControls className="mt-8 sm:hidden" />
             </nav>
           </motion.div>
         ) : null}

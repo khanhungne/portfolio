@@ -2,6 +2,7 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { FadeUp } from "@/components/common/Animated";
 import { developerContent } from "@/data/developer";
 import { experience } from "@/data/experience";
+import { T } from "@/components/common/PreferencesProvider";
 
 export function ExperienceTimeline() {
   return (
@@ -22,9 +23,11 @@ export function ExperienceTimeline() {
                 </p>
                 <div className="mt-5 md:mt-0">
                   <p className="font-mono text-[0.55rem] uppercase tracking-[0.15em] text-white/35">
-                    {item.type} · 0{index + 1}
+                    <T text={item.type} /> · 0{index + 1}
                   </p>
-                  <h3 className="mt-2 text-2xl font-semibold tracking-[-0.045em]">{item.role}</h3>
+                  <h3 className="mt-2 text-2xl font-semibold tracking-[-0.045em]">
+                    <T text={item.role} />
+                  </h3>
                   <p className="mt-2 text-sm text-white/52">{item.company}</p>
                 </div>
                 {item.content.length ? (
@@ -32,7 +35,7 @@ export function ExperienceTimeline() {
                     {item.content.map((line) => (
                       <li key={line} className="flex gap-3 text-sm leading-6 text-white/55">
                         <span className="mt-[0.7rem] h-px w-4 shrink-0 bg-dev-accent/65" aria-hidden="true" />
-                        {line}
+                        <T text={line} />
                       </li>
                     ))}
                   </ul>

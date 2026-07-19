@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FadeUp } from "@/components/common/Animated";
 import { modelContent } from "@/data/model";
 import { personalInfo } from "@/data/personal";
+import { T } from "@/components/common/PreferencesProvider";
 
 export function ModelHero() {
   return (
@@ -24,16 +25,16 @@ export function ModelHero() {
       <div className="site-container relative flex min-h-[calc(100dvh-72px)] items-end pb-10 pt-28 md:items-center md:pb-14 md:pt-14">
         <div className="max-w-[44rem]">
           <FadeUp>
-            <p className="eyebrow text-model-accent">{modelContent.eyebrow}</p>
+            <p className="eyebrow text-model-accent"><T text={modelContent.eyebrow} /></p>
           </FadeUp>
           <FadeUp delay={0.05}>
             <h1 className="mobile-readable font-editorial mt-6 max-w-[20rem] break-words text-[clamp(3.15rem,13vw,9rem)] font-medium leading-[0.78] tracking-[-0.05em] sm:max-w-[35rem] sm:text-[clamp(4.1rem,9vw,9rem)] md:max-w-[43rem]">
-              {modelContent.heading}
+              <T text={modelContent.heading} />
             </h1>
           </FadeUp>
           <FadeUp delay={0.1}>
             <p className="mobile-readable mt-8 max-w-full break-words text-pretty text-base leading-7 text-black/62 sm:max-w-lg">
-              {modelContent.description}
+              <T text={modelContent.description} />
             </p>
           </FadeUp>
           <FadeUp delay={0.14}>
@@ -42,14 +43,14 @@ export function ModelHero() {
                 href="#portfolio"
                 className="group inline-flex min-h-12 w-full items-center justify-center gap-3 bg-black px-5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-model-accent sm:w-auto"
               >
-                View portfolio
+                <T text="View portfolio" />
                 <ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden="true" size={16} />
               </Link>
               <a
                 href={`mailto:${personalInfo.email}?subject=Model%20collaboration`}
                 className="inline-flex min-h-12 w-full items-center justify-center gap-3 border border-black/25 px-5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-model-accent hover:text-model-accent sm:w-auto"
               >
-                Booking contact
+                <T text="Booking contact" />
                 <Mail aria-hidden="true" size={16} />
               </a>
             </div>
@@ -57,13 +58,15 @@ export function ModelHero() {
         </div>
 
         <div className="absolute bottom-5 right-[var(--page-gutter)] hidden items-center gap-3 md:flex">
-          <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-black/42">Scroll to view</span>
+          <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-black/42">
+            <T text="Scroll to view" />
+          </span>
           <ArrowDown aria-hidden="true" size={14} className="text-model-accent" />
         </div>
       </div>
       <div className="absolute right-4 top-24 hidden [writing-mode:vertical-rl] md:block">
         <p className="font-mono text-[0.56rem] uppercase tracking-[0.2em] text-black/35">
-          Vietnam · Open for collaboration · 2026
+          <T text="Vietnam · Open for collaboration · 2026" />
         </p>
       </div>
     </section>

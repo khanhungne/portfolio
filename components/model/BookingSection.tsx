@@ -4,6 +4,7 @@ import { FadeUp } from "@/components/common/Animated";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { modelContent } from "@/data/model";
 import { personalInfo } from "@/data/personal";
+import { T } from "@/components/common/PreferencesProvider";
 
 const bookingActions = [
   {
@@ -52,7 +53,7 @@ export function BookingSection() {
                 >
                   <span className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.1em]">
                     <Icon aria-hidden="true" size={17} strokeWidth={1.5} />
-                    {action.label}
+                    <T text={action.label} />
                   </span>
                   <ArrowUpRight className="text-model-accent transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" size={18} />
                 </a>
@@ -64,7 +65,7 @@ export function BookingSection() {
             >
               <span className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.1em]">
                 <Code2 aria-hidden="true" size={17} strokeWidth={1.5} />
-                View Developer Portfolio
+                <T text="View Developer Portfolio" />
               </span>
               <ArrowUpRight className="text-model-accent transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" size={18} />
             </Link>

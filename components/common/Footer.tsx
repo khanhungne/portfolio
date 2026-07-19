@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { personalInfo } from "@/data/personal";
 import { SocialLinks } from "@/components/common/SocialLinks";
+import { T } from "@/components/common/PreferencesProvider";
 import { cn } from "@/lib/utils";
 
 export function Footer({ theme }: { theme: "developer" | "model" }) {
@@ -21,7 +22,7 @@ export function Footer({ theme }: { theme: "developer" | "model" }) {
             {personalInfo.shortName}
           </Link>
           <p className="mt-3 text-xs uppercase tracking-[0.14em] opacity-50">
-            Backend Developer & Model · {personalInfo.location}
+            <T text="Backend Developer & Model" /> · <T text={personalInfo.location} />
           </p>
           <p className="mt-1 text-xs opacity-45">© {new Date().getFullYear()} Nguyễn Khánh Hưng</p>
         </div>
