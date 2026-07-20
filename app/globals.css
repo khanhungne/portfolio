@@ -253,6 +253,254 @@ html[data-site-theme="dark"] .model-paper {
   text-wrap: pretty;
 }
 
+.cinematic-home {
+  --cinematic-fg: #f8fafc;
+  --cinematic-muted: rgb(248 250 252 / 76%);
+  --cinematic-border: rgb(248 250 252 / 22%);
+  font-family: NeueHaasGrotesk, Helvetica, Arial, sans-serif;
+  isolation: isolate;
+  color: var(--cinematic-fg);
+}
+
+html[data-site-theme="light"] .cinematic-home {
+  --cinematic-fg: #111827;
+  --cinematic-muted: rgb(17 24 39 / 76%);
+  --cinematic-border: rgb(17 24 39 / 24%);
+  background: #f5f3ef !important;
+  color: var(--cinematic-fg);
+}
+
+.cinematic-home .text-white {
+  color: var(--cinematic-fg) !important;
+}
+
+.cinematic-home [class*="text-white/"] {
+  color: var(--cinematic-muted) !important;
+}
+
+.cinematic-home [class*="border-white/"] {
+  border-color: var(--cinematic-border) !important;
+}
+
+.cinematic-home__shade {
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 98%) 0%, rgb(0 0 0 / 90%) 31%, rgb(0 0 0 / 48%) 59%, rgb(0 0 0 / 18%) 100%),
+    linear-gradient(0deg, rgb(0 0 0 / 56%) 0%, transparent 43%, rgb(0 0 0 / 16%) 100%);
+}
+
+html[data-site-theme="light"] .cinematic-home__shade {
+  background:
+    linear-gradient(90deg, rgb(245 243 239 / 96%) 0%, rgb(245 243 239 / 88%) 35%, rgb(245 243 239 / 48%) 68%, rgb(245 243 239 / 18%) 100%),
+    linear-gradient(0deg, rgb(245 243 239 / 48%) 0%, transparent 48%, rgb(245 243 239 / 14%) 100%);
+}
+
+.cinematic-home__grain {
+  opacity: 0.08;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.cinematic-title {
+  max-width: 12ch;
+  font-size: clamp(3.45rem, 6.7vw, 7.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.cinematic-copy-frame {
+  height: clamp(22rem, 52vh, 34rem);
+}
+
+.cinematic-title-line {
+  display: block;
+  overflow: visible;
+}
+
+.cinematic-title-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.cinematic-title-character {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.cinematic-nav-link {
+  position: relative;
+  padding-block: 0.8rem;
+  color: var(--cinematic-muted);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 180ms ease;
+}
+
+.cinematic-nav-link:hover {
+  color: var(--cinematic-fg);
+}
+
+.cinematic-nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.45rem;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+
+.cinematic-nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.cinematic-control {
+  min-width: 1.8rem;
+  min-height: 2rem;
+  color: color-mix(in srgb, var(--cinematic-fg) 56%, transparent);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  transition: color 180ms ease;
+}
+
+.cinematic-portfolio-link {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--cinematic-border);
+  padding-inline: 1.5rem;
+  background: rgb(0 0 0 / 28%);
+  color: var(--cinematic-fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.cinematic-portfolio-link:first-child {
+  border-color: rgb(49 168 255 / 72%);
+}
+
+.cinematic-portfolio-link:hover {
+  border-color: rgb(49 168 255 / 86%);
+  background: rgb(49 168 255 / 10%);
+  color: var(--cinematic-fg);
+}
+
+html[data-site-theme="light"] .cinematic-portfolio-link {
+  background: rgb(255 255 255 / 36%);
+}
+
+html[data-site-theme="light"] .cinematic-menu {
+  background: rgb(245 243 239 / 96%);
+}
+
+html[data-site-theme="light"] .cinematic-home__grain {
+  mix-blend-mode: multiply;
+  opacity: 0.035;
+}
+
+@media (max-width: 767px) {
+  .cinematic-home__shade {
+    background:
+      linear-gradient(0deg, rgb(0 0 0 / 98%) 0%, rgb(0 0 0 / 78%) 48%, rgb(0 0 0 / 22%) 100%),
+      linear-gradient(90deg, rgb(0 0 0 / 72%) 0%, transparent 100%);
+  }
+
+  html[data-site-theme="light"] .cinematic-home__shade {
+    background:
+      linear-gradient(0deg, rgb(245 243 239 / 94%) 0%, rgb(245 243 239 / 78%) 54%, rgb(245 243 239 / 26%) 100%),
+      linear-gradient(90deg, rgb(245 243 239 / 72%) 0%, transparent 100%);
+  }
+
+  .cinematic-title {
+    max-width: 16ch;
+    font-size: clamp(2.7rem, min(14vw, 8.5vh), 5rem);
+  }
+
+  .cinematic-copy-frame {
+    height: clamp(19rem, 52vh, 27rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .cinematic-title {
+    max-width: 100%;
+    font-size: clamp(3rem, min(5.4vw, 8vh), 5.5rem);
+  }
+
+  .cinematic-title-line {
+    white-space: normal;
+  }
+
+  .cinematic-copy-frame {
+    height: clamp(25rem, 54vh, 32rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cinematic-home section {
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: space-between;
+  }
+
+  .cinematic-home .cinematic-copy-frame {
+    height: auto;
+    min-height: 0;
+  }
+
+  .cinematic-portfolio-nav {
+    position: static;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-height: 720px) {
+  .cinematic-home section {
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .cinematic-home .cinematic-title {
+    line-height: 0.82;
+  }
+
+  .cinematic-home section .mt-8 {
+    margin-top: 1.15rem;
+  }
+
+  .cinematic-home .cinematic-copy-frame {
+    height: clamp(18rem, 50vh, 23rem);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 860px) {
+  .cinematic-home section {
+    padding-top: clamp(2.5rem, 7vh, 4rem);
+    padding-bottom: 1rem;
+  }
+
+  .cinematic-portfolio-nav {
+    margin-top: 1.25rem;
+  }
+}
+
 @media (max-width: 767px) {
   :root {
     --page-gutter: 1.25rem;
