@@ -18,7 +18,7 @@ import { usePreferences } from "@/components/common/PreferencesProvider";
 import { personalInfo } from "@/data/personal";
 import { cn } from "@/lib/utils";
 
-const AUTOPLAY_DELAY = 10000;
+const AUTOPLAY_DELAY = 1000000;
 
 const titleContainerVariants = {
   initial: {},
@@ -74,7 +74,7 @@ const titleCharacterVariants = {
 const slides = [
   {
     image: "/images/model/real-14.webp",
-    imagePosition: "70% 43%",
+    imagePosition: "70% 30%",
     label: "Software engineer",
     title: ["I build", "systems."],
     detail: "Software Engineering  ·  APIs  ·  Cloud  ·  Architecture",
@@ -101,7 +101,7 @@ const slides = [
   },
   {
     image: "/images/model/real-08.webp",
-    imagePosition: "64% 40%",
+    imagePosition: "64% 20%",
     label: "Based in Vietnam",
     title: ["Built with", "intention."],
     detail: "Reliable systems  ·  Clear stories  ·  Strong form",
@@ -210,8 +210,8 @@ export function CinematicHero() {
           <motion.div
             key={slide.image}
             className="absolute inset-0"
-            initial={reducedMotion ? false : { opacity: 0, scale: 1.035 }}
-            animate={{ opacity: 1, scale: reducedMotion ? 1 : 1.075 }}
+            initial={reducedMotion ? false : { opacity: 0, scale: 1.01 }}
+            animate={{ opacity: 1, scale: reducedMotion ? 1 : 1.015 }}
             exit={{ opacity: 0 }}
             transition={{
               opacity: { duration: reducedMotion ? 0 : 1.05, ease: "easeOut" },
@@ -224,7 +224,7 @@ export function CinematicHero() {
               fill
               priority={activeIndex === 0}
               sizes="100vw"
-              className="object-cover grayscale"
+              className="object-cover  object-center grayscale"
               style={{ objectPosition: slide.imagePosition }}
             />
           </motion.div>
@@ -430,29 +430,29 @@ export function CinematicHero() {
           </AnimatePresence>
         </div>
 
-        <nav className="cinematic-portfolio-nav mt-[3.5rem] grid max-w-xl gap-4 sm:mt-[4rem]" aria-label="Portfolio">
+          <nav className="cinematic-portfolio-nav mt-[3.5rem] flex max-w-none flex-wrap items-center gap-3 sm:mt-[4rem]" aria-label="Portfolio">
             <Link className="cinematic-portfolio-link group rounded-2xl" href="/developer">
               <span className="flex items-center gap-5">
-                <span className="text-[#31a8ff]">01</span>
-                <Code2 aria-hidden="true" className="hidden sm:block" size={16} strokeWidth={1.5} />
-                <span>{copy("Developer")}</span>
-              </span>
-              <ArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1" size={17} />
-            </Link>
-            <Link className="cinematic-portfolio-link group rounded-2xl" href="/model">
-              <span className="flex items-center gap-5">
-                <span className="text-white/40">02</span>
-                <span className="hidden w-4 text-center text-base leading-none sm:block" aria-hidden="true">◉</span>
-                <span>{copy("Model")}</span>
-              </span>
-              <ArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1" size={17} />
-            </Link>
-        </nav>
+                  {/* <span className="cinematic-portfolio-index text-[#31a8ff]">01</span> */}
+                  <Code2 aria-hidden="true" className="hidden sm:block" size={16} strokeWidth={1.5} />
+                  <span>{copy("Developer")}</span>
+                </span>
+                <ArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1" size={17} />
+              </Link>
+              <Link className="cinematic-portfolio-link group rounded-2xl" href="/model">
+                <span className="flex items-center gap-5">
+                  {/* <span className="cinematic-portfolio-index text-white/40">02</span> */}
+                  <span className="hidden w-4 text-center text-base leading-none sm:block" aria-hidden="true">◉</span>
+                  <span>{copy("Model")}</span>
+                </span>
+                <ArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1" size={17} />
+              </Link>
+          </nav>
 
-      </section>
+        </section>
 
-      <p className="cinematic-identity absolute bottom-6 left-1/2 z-20 w-max max-w-[16rem] -translate-x-1/2 text-center text-[0.64rem] uppercase leading-5 tracking-[0.17em] text-white/70 sm:bottom-7">
-        {locale === "vi" ? "Hai thế giới. Một bản sắc." : "Two worlds. One identity."}
+        <p className="cinematic-identity absolute bottom-6 left-1/2 z-20 w-max max-w-[16rem] -translate-x-1/2 text-center text-[0.64rem] uppercase leading-5 tracking-[0.17em] text-white/70 sm:bottom-7">
+          {locale === "vi" ? "Hai thế giới. Một bản sắc." : "Two worlds. One identity."}
       </p>
 
       <aside
@@ -487,7 +487,7 @@ export function CinematicHero() {
           ))}
         </div>
       </aside>
-
+{/* 
       <div className="absolute bottom-5 right-5 z-30 flex items-center gap-3 sm:bottom-7 sm:right-8 lg:right-14">
         <button
           type="button"
@@ -505,7 +505,7 @@ export function CinematicHero() {
         >
           <ArrowDown size={18} />
         </button>
-      </div>
+      </div> */}
     </main>
   );
 }

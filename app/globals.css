@@ -303,10 +303,10 @@ html[data-site-theme="light"] .cinematic-home__shade {
 
 .cinematic-title {
   max-width: 12ch;
-  font-size: clamp(3.45rem, 6.7vw, 7.5rem);
-  font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.065em;
   text-wrap: balance;
 }
 
@@ -374,17 +374,19 @@ html[data-site-theme="light"] .cinematic-home__shade {
 
 .cinematic-portfolio-link {
   display: flex;
-  min-height: 4.25rem;
+  min-height: 3.55rem;
   align-items: center;
   justify-content: space-between;
   border: 1px solid var(--cinematic-border);
-  padding-inline: 1.5rem;
+  padding-inline: 1.45rem;
   background: rgb(0 0 0 / 28%);
   color: var(--cinematic-fg);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
+  border-radius: 999px;
+  gap: 1.5rem;
   backdrop-filter: blur(8px);
   transition:
     border-color 200ms ease,
@@ -393,13 +395,33 @@ html[data-site-theme="light"] .cinematic-home__shade {
 }
 
 .cinematic-portfolio-link:first-child {
-  border-color: rgb(49 168 255 / 72%);
+  border-color: var(--cinematic-fg);
+  background: var(--cinematic-fg);
+  color: #111827;
+}
+
+.cinematic-portfolio-link:first-child .cinematic-portfolio-index {
+  color: #111827 !important;
 }
 
 .cinematic-portfolio-link:hover {
   border-color: rgb(49 168 255 / 86%);
   background: rgb(49 168 255 / 10%);
   color: var(--cinematic-fg);
+}
+
+.cinematic-portfolio-link:first-child:hover {
+  border-color: var(--cinematic-fg);
+  background: color-mix(in srgb, var(--cinematic-fg) 88%, transparent);
+  color: #111827;
+}
+
+.cinematic-portfolio-link:first-child:hover .cinematic-portfolio-index {
+  color: #111827 !important;
+}
+
+.cinematic-portfolio-link:first-child svg {
+  color: #111827;
 }
 
 html[data-site-theme="light"] .cinematic-portfolio-link {
@@ -441,7 +463,7 @@ html[data-site-theme="light"] .cinematic-home__grain {
 @media (min-width: 768px) {
   .cinematic-title {
     max-width: 100%;
-    font-size: clamp(3rem, min(5.4vw, 8vh), 5.5rem);
+    font-size: clamp(3rem, min(7.2vw, 11vh), 7rem);
   }
 
   .cinematic-title-line {
@@ -451,6 +473,15 @@ html[data-site-theme="light"] .cinematic-home__grain {
   .cinematic-copy-frame {
     height: clamp(25rem, 54vh, 32rem);
   }
+}
+
+html[data-site-theme="light"] .cinematic-portfolio-link:first-child {
+  color: #f5f3ef;
+}
+
+html[data-site-theme="light"] .cinematic-portfolio-link:first-child .cinematic-portfolio-index,
+html[data-site-theme="light"] .cinematic-portfolio-link:first-child svg {
+  color: #f5f3ef !important;
 }
 
 @media (min-width: 1024px) {
