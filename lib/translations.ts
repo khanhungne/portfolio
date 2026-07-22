@@ -63,6 +63,14 @@ const vi: Record<string, string> = {
 
   "Technical index / 02": "Năng lực kỹ thuật / 02",
   "Tools for dependable systems.": "Công cụ để xây dựng hệ thống bền vững.",
+  "Software stack for dependable systems.": "Nền tảng phần mềm cho những hệ thống bền vững.",
+  "Engineering profile": "Hồ sơ kỹ thuật",
+  "Core focus": "Trọng tâm",
+  "Scalable systems": "Hệ thống có khả năng mở rộng",
+  "Clean architecture": "Kiến trúc sạch",
+  "Reliable software": "Phần mềm đáng tin cậy",
+  "Software Engineer": "Kỹ sư phần mềm",
+  "Backend Developer": "Lập trình viên Backend",
   "Languages": "Ngôn ngữ lập trình",
   "Backend": "Backend",
   "Frontend": "Frontend",
@@ -165,6 +173,8 @@ const vi: Record<string, string> = {
 
   "Selected frames / 02": "Khung hình chọn lọc / 02",
   "A study in presence.": "Nghiên cứu về thần thái.",
+  "Editorial, lifestyle and portrait work in one visual story.":
+    "Editorial, lifestyle và chân dung trong một câu chuyện hình ảnh thống nhất.",
   "Gallery filter": "Bộ lọc thư viện",
   "All": "Tất cả",
   "Editorial": "Biên tập",

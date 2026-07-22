@@ -141,13 +141,13 @@ export const galleryImages: GalleryImage[] = [
 ];
 
 export const modelStats = [
-  { label: "Height", value: "Update soon" },
-  { label: "Weight", value: "Update soon" },
-  { label: "Chest", value: "Update soon" },
+  { label: "Height", value: "174cm" },
+  { label: "Weight", value: "64kg" },
+  { label: "Chest", value: "52" },
   { label: "Waist", value: "Update soon" },
   { label: "Hips", value: "Update soon" },
   { label: "Shoes", value: "Update soon" },
-  { label: "Hair", value: "Update soon" },
+  { label: "Hair", value: "Black/Brown" },
   { label: "Eyes", value: "Update soon" },
   { label: "Location", value: "Vietnam" },
 ] as const;

@@ -40,7 +40,7 @@ export function BookingSection() {
           theme="model"
         />
         <FadeUp className="mt-16">
-          <div className="grid border-l border-t border-black/15 md:grid-cols-2">
+          <div className="grid gap-3 md:grid-cols-2">
             {bookingActions.map((action) => {
               const Icon = action.icon;
               return (
@@ -49,7 +49,7 @@ export function BookingSection() {
                   href={action.href}
                   target={action.external ? "_blank" : undefined}
                   rel={action.external ? "noreferrer noopener" : undefined}
-                  className="group flex min-h-24 items-center justify-between border-b border-r border-black/15 p-5 transition-colors hover:bg-black hover:text-white"
+                  className="model-action-link group flex min-h-24 items-center justify-between rounded-[1.5rem] border border-black/15 p-5 transition-all hover:-translate-y-1"
                 >
                   <span className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.1em]">
                     <Icon aria-hidden="true" size={17} strokeWidth={1.5} />
@@ -61,7 +61,7 @@ export function BookingSection() {
             })}
             <Link
               href="/developer"
-              className="group flex min-h-24 items-center justify-between border-b border-r border-black/15 p-5 transition-colors hover:bg-black hover:text-white"
+              className="model-action-link group flex min-h-24 items-center justify-between rounded-[1.5rem] border border-black/15 p-5 transition-all hover:-translate-y-1"
             >
               <span className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.1em]">
                 <Code2 aria-hidden="true" size={17} strokeWidth={1.5} />

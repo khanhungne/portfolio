@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { SplitHero } from "@/components/home/SplitHero";
-import { siteConfig } from "@/data/personal";
+import { CinematicHero } from "@/components/home/CinematicHero";
 
 export const metadata: Metadata = {
-  title: "Nguyễn Khánh Hưng — Developer & Model",
-  description: siteConfig.description,
+  title: "Hung Nguyen — Two worlds. One identity.",
+  description:
+    "Developer and model portfolio of Hung Nguyen, based in Vietnam.",
   alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
-  return <SplitHero />;
+  return <CinematicHero />;
 }

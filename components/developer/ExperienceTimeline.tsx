@@ -6,10 +6,9 @@ import { T } from "@/components/common/PreferencesProvider";
 
 export function ExperienceTimeline() {
   return (
-    <section id="experience" className="section-space dev-grid border-b border-white/10 bg-dev-surface">
+    <section id="experience" className="developer-flow-section developer-flow-section--experience section-space bg-dev-surface">
       <div className="site-container">
         <SectionHeading
-          eyebrow={developerContent.experienceEyebrow}
           title={developerContent.experienceHeading}
           theme="developer"
         />
@@ -17,7 +16,7 @@ export function ExperienceTimeline() {
           {experience.map((item, index) => (
             <FadeUp key={`${item.role}-${item.time}`}>
               <article className="relative grid border-t border-white/15 py-9 md:grid-cols-[10rem_1fr_1.2fr] md:gap-8">
-                <span className="absolute -left-[5px] top-10 size-[9px] border border-dev-accent bg-dev-surface" aria-hidden="true" />
+                <span className="absolute -left-7 top-10 hidden size-2 rounded-full bg-dev-accent md:block" aria-hidden="true" />
                 <p className="font-mono text-[0.62rem] uppercase tracking-[0.13em] text-dev-accent">
                   {item.time}
                 </p>

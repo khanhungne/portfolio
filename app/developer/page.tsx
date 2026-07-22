@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function DeveloperPage() {
   return (
-    <div className="bg-dev-bg text-white">
+    <div className="developer-page-shell bg-dev-bg text-white">
       <Header
         navigation={developerNavigation}
         theme="developer"

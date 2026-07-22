@@ -9,12 +9,11 @@ import { T } from "@/components/common/PreferencesProvider";
 
 export function DeveloperContact() {
   return (
-    <section id="contact" className="section-space relative overflow-hidden bg-dev-bg">
+    <section id="contact" className="developer-flow-section developer-flow-section--contact section-space relative overflow-hidden bg-dev-bg">
       <div className="absolute right-[-8vw] top-[-8vw] size-[34vw] min-h-80 min-w-80 rounded-full border border-dev-accent/15" aria-hidden="true" />
       <div className="absolute right-[2vw] top-[2vw] size-[18vw] min-h-44 min-w-44 rounded-full border border-dev-accent/15" aria-hidden="true" />
       <div className="site-container relative">
         <SectionHeading
-          eyebrow={developerContent.contactEyebrow}
           title={developerContent.contactHeading}
           theme="developer"
         />
@@ -42,20 +41,20 @@ export function DeveloperContact() {
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="inline-flex min-h-12 items-center gap-3 bg-dev-accent px-5 text-xs font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-white"
+                className="developer-solid-cta inline-flex min-h-12 items-center gap-3 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-white"
               >
                 <T text="Send email" /> <Mail aria-hidden="true" size={15} />
               </a>
               <a
                 href={personalInfo.cvPath}
                 download
-                className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-semibold uppercase tracking-[0.14em] hover:border-white"
+                className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 px-6 text-xs font-semibold uppercase tracking-[0.16em] hover:border-white"
               >
                 <T text="Download CV" /> <Download aria-hidden="true" size={15} />
               </a>
               <Link
                 href="/model"
-                className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-semibold uppercase tracking-[0.14em] hover:border-model-accent hover:text-model-accent"
+                className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 px-6 text-xs font-semibold uppercase tracking-[0.16em] hover:border-model-accent hover:text-model-accent"
               >
                 <T text="Model portfolio" /> <ArrowUpRight aria-hidden="true" size={15} />
               </Link>

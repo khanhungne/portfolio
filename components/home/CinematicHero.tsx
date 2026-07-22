@@ -3,8 +3,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  ArrowDown,
-  ArrowUp,
   Code2,
   Menu,
   Moon,
@@ -16,7 +14,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { usePreferences } from "@/components/common/PreferencesProvider";
 import { personalInfo } from "@/data/personal";
-import { cn } from "@/lib/utils";
 
 const AUTOPLAY_DELAY = 1000000;
 
@@ -161,7 +158,7 @@ export function CinematicHero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const reducedMotion = useReducedMotion();
-  const { locale, setLocale, setTheme, theme } = usePreferences();
+  const { locale, setTheme, theme } = usePreferences();
   const slide = slides[activeIndex];
 
   const copy = useCallback(
@@ -203,6 +200,7 @@ export function CinematicHero() {
   return (
     <main
       id="main-content"
+      data-locale={locale}
       className="cinematic-home relative h-dvh min-h-0 overflow-hidden bg-[#020202] text-white"
     >
       <div className="absolute inset-0" aria-hidden="true">
@@ -224,7 +222,7 @@ export function CinematicHero() {
               fill
               priority={activeIndex === 0}
               sizes="100vw"
-              className="object-cover  object-center grayscale"
+              className="cinematic-background-image object-cover object-center"
               style={{ objectPosition: slide.imagePosition }}
             />
           </motion.div>
@@ -235,7 +233,7 @@ export function CinematicHero() {
 
       <header className="relative z-30 flex h-[76px] shrink-0 items-center justify-between  px-6 sm:px-10 lg:mx-[90px] lg:h-[84px] lg:px-0">
         <Link
-          href="/home-v2"
+          href="/"
           className="text-[0.68rem] font-semibold uppercase tracking-[0.3em] sm:text-xs"
           aria-label="Hung Nguyen home"
         >
@@ -256,29 +254,14 @@ export function CinematicHero() {
           <a className="cinematic-nav-link" href={`mailto:${personalInfo.email}`}>
             {copy("Contact")}
           </a>
-          <div className="flex items-center gap-2 border-l border-white/15 pl-6">
+          <div className="border-l border-white/15 pl-6">
             <button
               type="button"
-              className={cn("cinematic-control", locale === "vi" && "text-white")}
-              onClick={() => setLocale("vi")}
-              aria-pressed={locale === "vi"}
-            >
-              VN
-            </button>
-            <span className="text-white/25">/</span>
-            <button
-              type="button"
-              className={cn("cinematic-control", locale === "en" && "text-white")}
-              onClick={() => setLocale("en")}
-              aria-pressed={locale === "en"}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              className="ml-2 grid size-9 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-white/50 hover:text-white"
+              className="cinematic-theme-toggle"
+              data-theme={theme}
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={theme === "light"}
               title={theme === "dark" ? "Light mode" : "Dark mode"}
             >
               {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
@@ -286,16 +269,29 @@ export function CinematicHero() {
           </div>
         </nav>
 
-        <button
-          type="button"
-          className="grid size-10 place-items-center rounded-full border border-white/15 lg:hidden"
-          onClick={() => setMenuOpen((open) => !open)}
-          aria-expanded={menuOpen}
-          aria-controls="cinematic-menu"
-          aria-label={copy(menuOpen ? "Close menu" : "Open menu")}
-        >
-          {menuOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            className="cinematic-theme-toggle"
+            data-theme={theme}
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={theme === "light"}
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+          >
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+          <button
+            type="button"
+            className="grid size-10 place-items-center rounded-full border border-white/15"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="cinematic-menu"
+            aria-label={copy(menuOpen ? "Close menu" : "Open menu")}
+          >
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </header>
 
       <AnimatePresence>
@@ -318,25 +314,10 @@ export function CinematicHero() {
                 {copy("Contact")}
               </a>
             </nav>
-            <div className="mt-6 flex items-center justify-between">
+            <div className="mt-6">
               <p className="text-[0.58rem] uppercase tracking-[0.2em] text-white/45">
                 Developer × Model · Vietnam
               </p>
-              <div className="flex items-center gap-3 text-[0.65rem] font-semibold tracking-[0.16em] text-white/45">
-                <button className={locale === "vi" ? "text-white" : ""} onClick={() => setLocale("vi")}>
-                  VN
-                </button>
-                <button className={locale === "en" ? "text-white" : ""} onClick={() => setLocale("en")}>
-                  EN
-                </button>
-                <button
-                  className="grid size-9 place-items-center rounded-full border border-white/15 text-white"
-                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-                >
-                  {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
-                </button>
-              </div>
             </div>
           </motion.div>
         ) : null}
@@ -351,7 +332,7 @@ export function CinematicHero() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 1 }}
             >
-              <p className="mb-6 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#31a8ff] sm:text-[0.74rem]">
+              <p className="cinematic-slide-label mb-6 text-[0.68rem] font-semibold uppercase tracking-[0.2em] sm:text-[0.74rem]">
                 <span aria-hidden="true">{"//  "}</span>
                 {copy(slide.label)}
               </p>
@@ -399,7 +380,7 @@ export function CinematicHero() {
                 ))}
               </motion.h1>
               <motion.p
-                className="mt-6 max-w-2xl text-[0.76rem] leading-6 tracking-[0.035em] text-white/72 sm:text-sm"
+                className="cinematic-slide-detail mt-6 max-w-2xl text-[0.76rem] leading-6 tracking-[0.035em] text-white/72 sm:text-sm"
                 initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: reducedMotion ? 0 : 0.3, duration: 0.42 }}
@@ -407,10 +388,10 @@ export function CinematicHero() {
                 {copy(slide.detail)}
               </motion.p>
 
-              <div className="mt-10 max-w-2xl sm:mt-12">
-                <span className="mb-5 block h-px w-7 bg-[#31a8ff]" />
+              <div className="cinematic-slide-intro mt-10 max-w-2xl sm:mt-12">
+                <span className="cinematic-accent-bg mb-5 block h-px w-7" />
                 <motion.p
-                  className="text-2xl font-medium tracking-[-0.025em] sm:text-[1.7rem]"
+                  className="cinematic-slide-kicker text-2xl font-medium tracking-[-0.025em] sm:text-[1.7rem]"
                   initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: reducedMotion ? 0 : 0.42, duration: 0.42 }}
@@ -418,7 +399,7 @@ export function CinematicHero() {
                   {copy(slide.kicker)}
                 </motion.p>
                 <motion.p
-                  className="mt-3 text-sm leading-6 text-white/76 sm:text-base"
+                  className="cinematic-slide-body mt-3 text-sm leading-6 text-white/76 sm:text-base"
                   initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: reducedMotion ? 0 : 0.5, duration: 0.42 }}
@@ -433,7 +414,7 @@ export function CinematicHero() {
           <nav className="cinematic-portfolio-nav mt-[3.5rem] flex max-w-none flex-wrap items-center gap-3 sm:mt-[4rem]" aria-label="Portfolio">
             <Link className="cinematic-portfolio-link group rounded-2xl" href="/developer">
               <span className="flex items-center gap-5">
-                  {/* <span className="cinematic-portfolio-index text-[#31a8ff]">01</span> */}
+                  {/* <span className="cinematic-portfolio-index">01</span> */}
                   <Code2 aria-hidden="true" className="hidden sm:block" size={16} strokeWidth={1.5} />
                   <span>{copy("Developer")}</span>
                 </span>
@@ -477,7 +458,7 @@ export function CinematicHero() {
               <span className="absolute bottom-0 left-1/2 h-full w-px -translate-x-1/2 rounded-full bg-white/35 transition-colors group-hover:bg-white/75" />
               {index === activeIndex ? (
                 <motion.span
-                  className="absolute left-1/2 top-0 h-full w-0.5 origin-top -translate-x-1/2 rounded-full bg-[#31a8ff]"
+                  className="cinematic-accent-bg absolute left-1/2 top-0 h-full w-0.5 origin-top -translate-x-1/2 rounded-full"
                   initial={{ scaleY: 0 }}
                   animate={{ scaleY: 1 }}
                   transition={{ duration: reducedMotion ? 0 : AUTOPLAY_DELAY / 1000, ease: "linear" }}

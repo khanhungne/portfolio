@@ -15,15 +15,28 @@ import { cn } from "@/lib/utils";
 
 const itemLayout: Record<string, string> = {
   "denim-standing": "md:col-span-5 md:row-span-2",
-  "record-room-seated": "md:col-span-4 md:row-span-2 md:mt-24",
-  "stair-editorial": "md:col-span-7",
-  "denim-profile": "md:col-span-4 md:ml-[12%]",
-  "mirror-full-length": "md:col-span-5 md:mt-16",
-  "lounge-editorial": "md:col-span-5",
-  "record-room-wide": "md:col-span-7 md:mt-20",
-  "mirror-composition": "md:col-span-4 md:ml-[18%]",
-  "back-profile": "md:col-span-4 md:mt-24",
-  "stair-portrait": "md:col-span-4",
+  "record-room-seated": "md:col-span-4 md:col-start-8 md:mt-20",
+  "stair-editorial": "md:col-span-6 md:col-start-6 md:-mt-16",
+  "denim-profile": "md:col-span-4 md:col-start-2 md:mt-10",
+  "mirror-full-length": "md:col-span-5 md:col-start-8 md:-mt-10",
+  "lounge-editorial": "md:col-span-4 md:col-start-2 md:mt-24",
+  "record-room-wide": "md:col-span-7 md:col-start-6 md:mt-8",
+  "mirror-composition": "md:col-span-4 md:col-start-1 md:-mt-8",
+  "back-profile": "md:col-span-4 md:col-start-6 md:mt-20",
+  "stair-portrait": "md:col-span-4 md:col-start-9 md:-mt-12",
+};
+
+const itemTilt: Record<string, string> = {
+  "denim-standing": "md:-rotate-1",
+  "record-room-seated": "md:rotate-2",
+  "stair-editorial": "md:rotate-1",
+  "denim-profile": "md:-rotate-2",
+  "mirror-full-length": "md:rotate-1",
+  "lounge-editorial": "md:rotate-2",
+  "record-room-wide": "md:-rotate-1",
+  "mirror-composition": "md:rotate-1",
+  "back-profile": "md:-rotate-2",
+  "stair-portrait": "md:rotate-2",
 };
 
 const itemAspect: Record<string, string> = {
@@ -62,7 +75,7 @@ export function PortfolioGallery() {
   return (
     <>
       <div
-        className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-y border-black/12 py-4"
+        className="mt-12 flex w-fit max-w-full flex-wrap gap-2 rounded-[1.5rem] border border-black/12 bg-model-bg/45 p-2"
         aria-label={translate("Gallery filter")}
       >
         {galleryCategories.map((category) => (
@@ -70,8 +83,10 @@ export function PortfolioGallery() {
             key={category}
             type="button"
             className={cn(
-              "relative min-h-10 text-[0.68rem] font-semibold uppercase tracking-[0.13em] transition-colors",
-              activeCategory === category ? "text-model-accent" : "text-black/45 hover:text-black",
+              "relative min-h-10 rounded-full px-4 text-[0.68rem] font-semibold uppercase tracking-[0.15em] transition-colors",
+              activeCategory === category
+                ? "bg-model-accent text-white shadow-[0_8px_24px_rgba(111,67,220,0.22)]"
+                : "text-black/45 hover:bg-black/[0.05] hover:text-black",
             )}
             aria-pressed={activeCategory === category}
             onClick={() => {
@@ -80,17 +95,11 @@ export function PortfolioGallery() {
             }}
           >
             {translate(category)}
-            <span
-              className={cn(
-                "absolute inset-x-0 bottom-0 h-px bg-current transition-transform",
-                activeCategory === category ? "scale-x-100" : "scale-x-0",
-              )}
-            />
           </button>
         ))}
       </div>
 
-      <motion.div layout className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
+      <motion.div layout className="mt-12 grid grid-cols-1 gap-8 md:grid-flow-dense md:grid-cols-12 md:gap-x-6 md:gap-y-14">
         <AnimatePresence mode="popLayout">
           {visibleImages.map((image, index) => (
             <motion.figure
@@ -106,8 +115,9 @@ export function PortfolioGallery() {
                 type="button"
                 ref={activeIndex === index ? triggerRef : undefined}
                 className={cn(
-                  "relative block w-full overflow-hidden bg-[#dfddd7] text-left focus-visible:outline-model-accent",
+                  "relative block w-full overflow-hidden rounded-[2rem] bg-[#dfddd7] text-left shadow-[0_22px_60px_rgba(0,0,0,0.16)] transition-transform duration-500 focus-visible:outline-model-accent md:hover:rotate-0 md:hover:scale-[1.015]",
                   activeCategory === "All" ? itemAspect[image.id] : "aspect-[4/5]",
+                  activeCategory === "All" ? itemTilt[image.id] : "",
                 )}
                 onClick={(event) => {
                   triggerRef.current = event.currentTarget;
@@ -120,13 +130,13 @@ export function PortfolioGallery() {
                   alt={image.alt}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover grayscale transition duration-700 ease-out group-hover:scale-[1.025] group-hover:grayscale-0"
+                  className="portfolio-gallery-image object-cover grayscale transition duration-700 ease-out group-hover:scale-[1.025] group-hover:grayscale-0"
                   style={{ objectPosition: image.position }}
                 />
-                <span className="absolute right-3 top-3 grid size-10 translate-y-1 place-items-center bg-model-bg/90 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute right-3 top-3 grid size-10 translate-y-1 place-items-center rounded-full bg-model-bg/90 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   <Expand aria-hidden="true" size={16} />
                 </span>
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-4 pb-4 pt-16 text-left text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="theme-static-dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-4 pb-4 pt-16 text-left text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <span className="block text-xs font-semibold uppercase tracking-[0.12em]">{image.category}</span>
                   <span className="mt-1 block text-xs text-white/70">{translate(image.caption)}</span>
                 </span>

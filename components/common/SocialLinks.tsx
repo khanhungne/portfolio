@@ -25,7 +25,7 @@ export function SocialLinks({
         return (
           <li key={link.label}>
             <a
-              className="group inline-flex min-h-11 items-center gap-2 border border-current/20 px-3.5 text-xs uppercase tracking-[0.14em] transition-colors hover:border-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-current/20 px-4 text-xs uppercase tracking-[0.16em] transition-colors hover:border-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
               href={link.href}
               target={external ? "_blank" : undefined}
               rel={external ? "noreferrer noopener" : undefined}

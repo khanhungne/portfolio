@@ -11,7 +11,8 @@ The visual system deliberately splits into two directions:
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Split-screen portfolio selector |
+| `/` | Main cinematic developer/model portfolio homepage |
+| `/home-v2` | Permanent redirect to `/` |
 | `/developer` | Developer portfolio |
 | `/developer/projects/[slug]` | Typed project case studies |
 | `/model` | Model portfolio, filterable gallery and booking |
@@ -68,7 +69,7 @@ To replace an image:
 1. Add the new optimized image to the relevant directory.
 2. Keep a meaningful filename.
 3. Update its `src`, `width`, `height`, `alt` and optional `position` in `data/model.ts` for gallery images.
-4. For hero images, update the relevant `next/image` source in `DeveloperHero.tsx`, `ModelHero.tsx` or `SplitHero.tsx`.
+4. For hero images, update the relevant `next/image` source in `DeveloperHero.tsx`, `ModelHero.tsx` or `CinematicHero.tsx`.
 5. Check both desktop and mobile crops. Use `object-position` to keep the face in frame.
 
 The included visual assets were generated specifically for this portfolio from the supplied creative reference. Replace them with approved photography before publishing if desired.

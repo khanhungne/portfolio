@@ -14,10 +14,10 @@ export function ModelStats() {
             theme="model"
           />
           <FadeUp className="lg:pt-16">
-            <Stagger className="grid grid-cols-2 border-l border-t border-black/12 sm:grid-cols-3">
+            <Stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {modelStats.map((stat, index) => (
                 <StaggerItem key={stat.label}>
-                  <dl className="min-h-36 border-b border-r border-black/12 p-5">
+                  <dl className="min-h-36 rounded-[1.5rem] border border-black/12 bg-model-bg/45 p-5 transition-transform duration-300 hover:-translate-y-1">
                     <dt className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-black/42">
                       {String(index + 1).padStart(2, "0")} · <T text={stat.label} />
                     </dt>

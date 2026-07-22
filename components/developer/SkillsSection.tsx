@@ -1,35 +1,44 @@
+import type { CSSProperties } from "react";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { FadeUp, Stagger, StaggerItem } from "@/components/common/Animated";
 import { developerContent, skillGroups } from "@/data/developer";
 import { T } from "@/components/common/PreferencesProvider";
+import styles from "./SkillsSection.module.css";
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="section-space relative border-b border-white/10 bg-dev-surface">
-      <div className="site-container">
+    <section id="skills" className={`developer-flow-section developer-flow-section--skills section-space relative overflow-hidden bg-dev-surface ${styles.section}`}>
+      <div className={`${styles.glow} ${styles.glowOne}`} aria-hidden="true" />
+      <div className={`${styles.glow} ${styles.glowTwo}`} aria-hidden="true" />
+      <div className={styles.wordmark} aria-hidden="true">Software Engineer</div>
+      <div className="site-container relative">
         <SectionHeading
-          eyebrow={developerContent.skillsEyebrow}
           title={developerContent.skillsHeading}
+          description={developerContent.description}
           theme="developer"
         />
-        <FadeUp className="mt-16">
-          <Stagger className="grid border-l border-t border-white/10 sm:grid-cols-2 xl:grid-cols-5">
-            {skillGroups.map((group) => (
+        <FadeUp className="mt-12 sm:mt-16">
+          <Stagger className={`${styles.grid} grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-5`}>
+            {skillGroups.map((group, groupIndex) => (
               <StaggerItem key={group.title} className="h-full">
-                <article className="group h-full min-h-72 border-b border-r border-white/10 p-6 transition-colors hover:bg-white/[0.035]">
+                <article
+                  className={`${styles.card} group h-full min-h-72 rounded-[2rem] p-6`}
+                  style={{ "--skill-delay": `${groupIndex * -0.7}s` } as CSSProperties}
+                >
                   <div className="flex items-start justify-between">
-                    <h3 className="max-w-[10rem] text-lg font-semibold tracking-[-0.035em]">
+                    <h3 className="max-w-[10rem] text-lg font-semibold tracking-[-0.02em]">
                       <T text={group.title} />
                     </h3>
-                    <span className="font-mono text-[0.58rem] text-dev-accent">{group.index}</span>
+                    <span className={`${styles.index} grid size-10 place-items-center rounded-full font-mono text-[0.58rem] text-dev-accent`}>
+                      {group.index}
+                    </span>
                   </div>
-                  <ul className="mt-10 space-y-3">
+                  <ul className="mt-10 flex flex-wrap gap-2">
                     {group.items.map((skill) => (
                       <li
                         key={skill}
-                        className="flex items-center gap-2 font-mono text-[0.67rem] uppercase tracking-[0.08em] text-white/54 transition-colors group-hover:text-white/72"
+                        className={`${styles.pill} rounded-full px-3 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-white/58`}
                       >
-                        <span className="h-px w-3 bg-dev-accent/55" aria-hidden="true" />
                         {skill}
                       </li>
                     ))}

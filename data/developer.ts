@@ -5,22 +5,12 @@ export type SkillGroup = {
 };
 
 export const developerContent = {
-  eyebrow: "About / 01",
   heading: "Backend developer building reliable systems.",
   description:
     "I’m a Backend / Full-stack Developer focused on C#, ASP.NET, SQL Server and Node.js. I build RESTful APIs, handle real-world business logic and create scalable, maintainable systems.",
-  availability: [
-    "Based in Vietnam",
-    "Available for opportunities",
-    "Backend focused",
-  ],
-  skillsEyebrow: "Technical index / 02",
-  skillsHeading: "Tools for dependable systems.",
-  projectsEyebrow: "Selected work / 03",
+  skillsHeading: "Software stack for dependable systems.",
   projectsHeading: "Built around real constraints.",
-  experienceEyebrow: "Experience / 04",
   experienceHeading: "Progress, measured in shipped work.",
-  contactEyebrow: "Contact / 05",
   contactHeading: "Let’s build something reliable.",
 } as const;
 

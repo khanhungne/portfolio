@@ -4,7 +4,7 @@ import { usePreferences } from "@/components/common/PreferencesProvider";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   theme?: "developer" | "model";
@@ -27,18 +27,21 @@ export function SectionHeading({
         align === "right" && "ml-auto text-right",
       )}
     >
-      <p
-        className={cn(
-          "eyebrow",
-          theme === "developer" ? "text-dev-accent" : "text-model-accent",
-        )}
-      >
-        {translate(eyebrow)}
-      </p>
+      {eyebrow ? (
+        <p
+          className={cn(
+            "eyebrow",
+            theme === "developer" ? "text-dev-accent" : "text-model-accent",
+          )}
+        >
+          {translate(eyebrow)}
+        </p>
+      ) : null}
       <h2
         className={cn(
-          "mt-5 text-balance text-[clamp(2.5rem,6vw,5.8rem)] leading-[0.94] tracking-[-0.055em]",
-          theme === "model" && "font-editorial font-medium tracking-[-0.035em]",
+          "text-balance text-[clamp(2.5rem,6vw,5.8rem)] leading-[0.96] tracking-[-0.04em]",
+          eyebrow && "mt-5",
+          theme === "model" && "font-editorial font-medium tracking-[-0.025em]",
         )}
       >
         {translate(title)}

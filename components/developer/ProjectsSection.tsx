@@ -6,10 +6,9 @@ import { projects } from "@/data/projects";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="section-space border-b border-white/10 bg-dev-bg">
+    <section id="projects" className="developer-flow-section developer-flow-section--projects section-space bg-dev-bg">
       <div className="site-container">
         <SectionHeading
-          eyebrow={developerContent.projectsEyebrow}
           title={developerContent.projectsHeading}
           theme="developer"
         />
