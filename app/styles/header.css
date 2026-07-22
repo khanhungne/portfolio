@@ -1,0 +1,33 @@
+.portfolio-header {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: blur(0);
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    backdrop-filter 220ms ease;
+}
+
+.portfolio-header[data-scrolled="true"] {
+  background: color-mix(in srgb, var(--site-bg) 78%, transparent);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 7%);
+  backdrop-filter: blur(18px);
+}
+
+.portfolio-header-logo,
+.portfolio-header-nav,
+.portfolio-header-switch,
+.portfolio-header-menu {
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.portfolio-header-switch:hover,
+.portfolio-header-menu:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  transform: translateY(-1px);
+}

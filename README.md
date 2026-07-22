@@ -21,7 +21,7 @@ The visual system deliberately splits into two directions:
 
 Requirements:
 
-- Node.js 20.9 or newer
+- Node.js 22.16.0 (pinned in `.node-version`)
 - npm
 
 ```bash
@@ -37,8 +37,10 @@ Open [http://localhost:3000](http://localhost:3000).
 npm run lint
 npm run type-check
 npm run build
-npm start
+npm run build:pages
 ```
+
+`npm run build:pages` runs ESLint and then creates the static site in `out/`.
 
 ## Content structure
 
@@ -125,14 +127,17 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
 This value is used for canonical URLs, JSON-LD, `robots.txt` and `sitemap.xml`.
 
-## Deploy to Vercel
+## Deploy to Cloudflare Pages
 
-1. Push the repository to a Git provider.
-2. Import it in Vercel.
-3. Keep the detected framework as **Next.js**.
-4. Add `NEXT_PUBLIC_SITE_URL` with the final production domain.
-5. Deploy.
-6. After the first deployment, update the environment variable if Vercel assigned a different final domain, then redeploy so canonical metadata is correct.
+1. Push the repository to GitHub or GitLab.
+2. In Cloudflare, create a **Pages** project and connect the repository.
+3. Select the **Next.js (Static HTML Export)** framework preset.
+4. Set the production branch to `main`.
+5. Set the build command to `npm run build:pages`.
+6. Set the build output directory to `out`.
+7. Leave the root directory empty because the application is at the repository root.
+8. Add `NEXT_PUBLIC_SITE_URL` with the final public URL, including `https://` and no trailing slash.
+9. Deploy. If the final domain changes, update `NEXT_PUBLIC_SITE_URL` and redeploy so canonical metadata remains correct.
 
 ## Accessibility and motion
 
@@ -145,6 +150,5 @@ This value is used for canonical URLs, JSON-LD, `robots.txt` and `sitemap.xml`.
 
 ## Language and appearance
 
-- Use the `VI / EN` control to switch visible interface content between Vietnamese and English.
 - Use the sun/moon control to switch the entire site between light and dark themes.
-- Both preferences are saved in the browser and restored on the next visit.
+- The selected theme is saved in the browser and restored on the next visit.

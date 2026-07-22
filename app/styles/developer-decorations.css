@@ -1,0 +1,211 @@
+.developer-hero-plus {
+  position: absolute;
+  z-index: 0;
+  top: 46.5%;
+  left: 50%;
+  width: min(78vw, 72rem);
+  height: min(82vh, 48rem);
+  overflow: visible;
+  color: transparent;
+  font-size: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+
+.developer-hero-plus::before,
+.developer-hero-plus::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 999px;
+  background: var(--color-dev-accent);
+  content: "";
+  opacity: 0.09;
+  transform: translate(-50%, -50%);
+}
+
+.developer-hero-plus::before {
+  width: 100%;
+  height: clamp(1.75rem, 3.2vw, 3.25rem);
+}
+
+.developer-hero-plus::after {
+  width: clamp(1.75rem, 3.2vw, 3.25rem);
+  height: 100%;
+}
+
+html[data-site-theme="dark"] .developer-hero-plus::before,
+html[data-site-theme="dark"] .developer-hero-plus::after {
+  opacity: 0.14;
+}
+
+.developer-floating-icons {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.developer-floating-icon {
+  position: absolute;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--site-surface) 72%, transparent);
+  color: var(--color-dev-accent);
+  box-shadow: 0 0.8rem 2.2rem rgb(0 0 0 / 12%);
+  backdrop-filter: blur(10px);
+  animation: developer-icon-float 5.8s ease-in-out infinite;
+}
+
+.developer-floating-icon:nth-child(1) {
+  top: 14%;
+  left: 30%;
+  animation-delay: -1.2s;
+}
+
+.developer-floating-icon:nth-child(2) {
+  top: 23%;
+  right: 27%;
+  animation-delay: -3.8s;
+}
+
+.developer-floating-icon:nth-child(3) {
+  bottom: 26%;
+  left: 26%;
+  animation-delay: -2.6s;
+}
+
+.developer-floating-icon:nth-child(4) {
+  right: 24%;
+  bottom: 17%;
+  animation-delay: -4.7s;
+}
+
+@keyframes developer-icon-float {
+  0%,
+  100% {
+    transform: translate3d(0, -0.25rem, 0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translate3d(0.35rem, 0.5rem, 0) rotate(5deg);
+  }
+}
+
+@media (max-width: 1023px) {
+  .developer-profile-stage {
+    min-height: clamp(31rem, 62vh, 39rem);
+  }
+
+  .developer-portrait-wrap {
+    width: min(58vw, 24rem);
+    translate: 0 -0.9rem;
+  }
+
+  .developer-hero-bottom {
+    padding-top: 1rem;
+  }
+
+  .developer-floating-icon:nth-child(1) {
+    left: 6%;
+  }
+
+  .developer-floating-icon:nth-child(2) {
+    right: 5%;
+  }
+
+  .developer-floating-icon:nth-child(3) {
+    left: 4%;
+  }
+
+  .developer-floating-icon:nth-child(4) {
+    right: 5%;
+  }
+}
+
+@media (max-width: 639px) {
+  .developer-page-shell::before {
+    opacity: 0.06;
+  }
+
+  html[data-site-theme="light"] .developer-page-shell::before {
+    opacity: 0.11;
+  }
+
+  .developer-profile-stage {
+    min-height: 30rem;
+    padding-top: 1.75rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .developer-portrait-wrap {
+    width: min(calc(100vw - 4rem), 21rem);
+    translate: 0 -0.65rem;
+  }
+
+  .developer-portrait {
+    border-radius: 999px 999px 1.15rem 1.15rem;
+  }
+
+  .developer-hero-name {
+    font-size: clamp(2.85rem, 14vw, 4.8rem);
+    letter-spacing: -0.065em;
+  }
+
+  .developer-role-line {
+    flex-wrap: wrap;
+    gap: 0.55rem 0.8rem;
+    margin-inline: auto;
+    margin-top: 1.75rem;
+    font-size: 0.58rem;
+    line-height: 1.6;
+  }
+
+  .developer-hero-bottom {
+    padding-top: 0;
+  }
+
+  .developer-text-cta,
+  .developer-solid-cta {
+    width: 100%;
+  }
+
+  .developer-hero-plus {
+    width: 125vw;
+    height: 32rem;
+  }
+
+  .developer-floating-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .developer-floating-icon:nth-child(2),
+  .developer-floating-icon:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .developer-floating-icon {
+    animation: none;
+  }
+
+  .developer-portrait-orbit {
+    animation: none;
+  }
+}
+
+/* Keep reduced-motion rendering visible before client animation state settles. */
+@media (prefers-reduced-motion: reduce) {
+  body > div:has(.developer-page-shell),
+  .developer-page-shell [style*="opacity"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

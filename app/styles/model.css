@@ -1,0 +1,136 @@
+.model-collaboration-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.model-collaboration-card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: clamp(2rem, 4vw, 4rem);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--site-surface) 94%, var(--color-model-accent)) 0%, var(--site-surface) 68%);
+  box-shadow: 0 35px 100px rgb(0 0 0 / 16%);
+}
+
+.model-collaboration-copy {
+  padding: clamp(2rem, 5vw, 5rem);
+}
+
+.model-collaboration-title {
+  max-width: 8ch;
+  margin-top: 1.5rem;
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.model-collaboration-description {
+  max-width: 32rem;
+  margin-top: 2rem;
+  color: color-mix(in srgb, currentColor 66%, transparent);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.model-collaboration-list {
+  align-self: stretch;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.model-collaboration-item {
+  display: grid;
+  min-height: 5.5rem;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+  transition:
+    background-color 220ms ease,
+    padding-left 220ms ease;
+}
+
+.model-collaboration-item:hover {
+  padding-left: clamp(1.75rem, 3.5vw, 3rem);
+  background: color-mix(in srgb, var(--color-model-accent) 10%, transparent);
+}
+
+.model-collaboration-index {
+  color: var(--color-model-accent);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+
+.model-collaboration-interest {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  letter-spacing: -0.035em;
+}
+
+.model-collaboration-arrow {
+  color: var(--color-model-accent);
+}
+
+.model-collaboration-glow {
+  position: absolute;
+  top: 8%;
+  right: -10rem;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-model-accent) 24%, transparent), transparent 68%);
+  filter: blur(12px);
+  animation: model-collaboration-float 8s ease-in-out infinite alternate;
+}
+
+.model-collaboration-orbit {
+  position: absolute;
+  top: 3rem;
+  right: 7vw;
+  width: clamp(10rem, 22vw, 20rem);
+  height: clamp(10rem, 22vw, 20rem);
+  border: 1px solid color-mix(in srgb, var(--color-model-accent) 28%, transparent);
+  border-radius: 50%;
+  animation: model-collaboration-spin 22s linear infinite;
+}
+
+.model-collaboration-orbit span {
+  position: absolute;
+  top: 50%;
+  left: -0.35rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--color-model-accent);
+  box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--color-model-accent) 14%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .model-collaboration-card {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+
+  .model-collaboration-list {
+    border-top: 0;
+    border-left: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  }
+}
+
+@keyframes model-collaboration-float {
+  from {
+    transform: translate3d(0, -1rem, 0) scale(0.94);
+  }
+  to {
+    transform: translate3d(-3rem, 2rem, 0) scale(1.08);
+  }
+}
+
+@keyframes model-collaboration-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

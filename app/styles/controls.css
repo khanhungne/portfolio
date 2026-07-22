@@ -1,0 +1,19 @@
+.preference-controls {
+  box-shadow: 0 8px 30px rgb(0 0 0 / 14%);
+}
+
+.preference-controls--minimal {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.preference-controls--minimal .preference-controls-theme {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  background: color-mix(in srgb, var(--site-bg) 34%, transparent);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 12%);
+}
