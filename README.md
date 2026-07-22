@@ -122,7 +122,7 @@ If the filename changes, update `cvPath` in `data/personal.ts`.
 Copy `.env.example` to `.env.local` and set the public production URL:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
+NEXT_PUBLIC_SITE_URL=https://hungnguyen.pages.dev
 ```
 
 This value is used for canonical URLs, JSON-LD, `robots.txt` and `sitemap.xml`.

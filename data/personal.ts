@@ -13,7 +13,7 @@ export const personalInfo = {
 } as const;
 
 export const siteConfig = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://your-domain.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungnguyen.pages.dev",
   title: "Nguyễn Khánh Hưng — Developer & Model",
   description:
     "Personal portfolio of Nguyễn Khánh Hưng, a Backend Developer and emerging fashion model based in Vietnam.",
