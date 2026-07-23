@@ -38,7 +38,7 @@ export function DeveloperContact() {
             </div>
           </FadeUp>
           <FadeUp className="mt-12 lg:mt-0">
-            <div className="flex flex-wrap gap-3 lg:justify-end">
+            <div className="developer-contact-actions flex flex-wrap gap-3 lg:justify-end">
               <a
                 href={`mailto:${personalInfo.email}`}
                 className="developer-solid-cta inline-flex min-h-12 items-center gap-3 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-white"

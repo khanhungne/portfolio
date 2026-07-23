@@ -1,63 +1,79 @@
 export type SkillGroup = {
   title: string;
   index: string;
+  description: string;
   items: readonly string[];
 };
 
 export const developerContent = {
-  heading: "Backend developer building reliable systems.",
+  heading: "Backend engineer building secure, maintainable business systems.",
   description:
-    "I’m a Backend / Full-stack Developer focused on C#, ASP.NET, SQL Server and Node.js. I build RESTful APIs, handle real-world business logic and create scalable, maintainable systems.",
-  skillsHeading: "Software stack for dependable systems.",
-  projectsHeading: "Built around real constraints.",
-  experienceHeading: "Progress, measured in shipped work.",
-  contactHeading: "Let’s build something reliable.",
+    "Backend-focused software engineer with production experience in C#/.NET, SQL Server, banking integrations and full-stack delivery. I design robust APIs, translate complex workflows into maintainable services and optimize data access for reliable performance.",
+  skillsHeading: "Technical capabilities across the delivery lifecycle.",
+  projectsHeading: "Engineering work shaped by real constraints.",
+  experienceHeading: "Experience measured in production outcomes.",
+  contactHeading: "Let’s build dependable software.",
 } as const;
 
 export const skillGroups: SkillGroup[] = [
   {
     index: "01",
-    title: "Languages",
-    items: ["C#", "JavaScript", "SQL", "HTML", "CSS"],
+    title: "Programming Languages",
+    description:
+      "Strong foundations for type-safe backend development and modern web delivery.",
+    items: ["C#", "JavaScript", "SQL"],
   },
   {
     index: "02",
-    title: "Backend",
+    title: "Backend Engineering",
+    description:
+      "API and service development for business-critical workflows and integrations.",
     items: [
       "ASP.NET Core",
       "ASP.NET MVC",
-      "Web API",
+      "REST API Design",
       "Node.js",
       "Express.js",
     ],
   },
   {
     index: "03",
-    title: "Frontend",
+    title: "Data & Persistence",
+    description:
+      "Relational data modeling, efficient access patterns and query optimization.",
     items: [
-      "React.js",
-      "Next.js",
-      "Nuxt.js",
-      "Tailwind CSS",
-      "Ant Design",
+      "SQL Server",
+      "Entity Framework Core",
+      "LINQ",
+      "Query Optimization",
     ],
   },
   {
     index: "04",
-    title: "Database",
-    items: ["SQL Server", "Entity Framework", "LINQ"],
+    title: "Frontend Delivery",
+    description:
+      "Responsive, maintainable interfaces that connect cleanly to backend services.",
+    items: [
+      "React",
+      "Next.js",
+      "Nuxt",
+      "Tailwind CSS",
+      "Ant Design",
+      "HTML",
+      "CSS",
+    ],
   },
   {
     index: "05",
-    title: "Architecture & Engineering",
+    title: "Architecture & Security",
+    description:
+      "Maintainable application structure with explicit boundaries and secure access.",
     items: [
-      "RESTful API",
       "Clean Architecture",
       "SOLID",
       "Dependency Injection",
-      "Async/Await",
-      "Identity",
-      "Role-based Authorization",
+      "Async Programming",
+      "Authentication & RBAC",
     ],
   },
 ];

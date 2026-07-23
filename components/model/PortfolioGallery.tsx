@@ -75,7 +75,7 @@ export function PortfolioGallery() {
   return (
     <>
       <div
-        className="mt-12 flex w-fit max-w-full flex-wrap gap-2 rounded-[1.5rem] border border-black/12 bg-model-bg/45 p-2"
+        className="portfolio-gallery-filters mt-12 flex w-fit max-w-full flex-wrap gap-2 rounded-[1.5rem] border border-black/12 bg-model-bg/45 p-2"
         aria-label={translate("Gallery filter")}
       >
         {galleryCategories.map((category) => (
@@ -99,7 +99,7 @@ export function PortfolioGallery() {
         ))}
       </div>
 
-      <motion.div layout className="mt-12 grid grid-cols-1 gap-8 md:grid-flow-dense md:grid-cols-12 md:gap-x-6 md:gap-y-14">
+      <motion.div layout className="portfolio-gallery-grid mt-12 grid grid-cols-1 gap-8 md:grid-flow-dense md:grid-cols-12 md:gap-x-6 md:gap-y-14">
         <AnimatePresence mode="popLayout">
           {visibleImages.map((image, index) => (
             <motion.figure
@@ -115,7 +115,7 @@ export function PortfolioGallery() {
                 type="button"
                 ref={activeIndex === index ? triggerRef : undefined}
                 className={cn(
-                  "relative block w-full overflow-hidden rounded-[2rem] bg-[#dfddd7] text-left shadow-[0_22px_60px_rgba(0,0,0,0.16)] transition-transform duration-500 focus-visible:outline-model-accent md:hover:rotate-0 md:hover:scale-[1.015]",
+                  "portfolio-gallery-action relative block w-full overflow-hidden rounded-[2rem] bg-[#dfddd7] text-left shadow-[0_22px_60px_rgba(0,0,0,0.16)] transition-transform duration-500 focus-visible:outline-model-accent md:hover:rotate-0 md:hover:scale-[1.015]",
                   activeCategory === "All" ? itemAspect[image.id] : "aspect-[4/5]",
                   activeCategory === "All" ? itemTilt[image.id] : "",
                 )}
@@ -133,15 +133,15 @@ export function PortfolioGallery() {
                   className="portfolio-gallery-image object-cover grayscale transition duration-700 ease-out group-hover:scale-[1.025] group-hover:grayscale-0"
                   style={{ objectPosition: image.position }}
                 />
-                <span className="absolute right-3 top-3 grid size-10 translate-y-1 place-items-center rounded-full bg-model-bg/90 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="portfolio-gallery-expand absolute right-3 top-3 grid size-10 translate-y-1 place-items-center rounded-full bg-model-bg/90 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   <Expand aria-hidden="true" size={16} />
                 </span>
-                <span className="theme-static-dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-4 pb-4 pt-16 text-left text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="portfolio-gallery-overlay theme-static-dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-4 pb-4 pt-16 text-left text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <span className="block text-xs font-semibold uppercase tracking-[0.12em]">{image.category}</span>
                   <span className="mt-1 block text-xs text-white/70">{translate(image.caption)}</span>
                 </span>
               </button>
-              <figcaption className="mt-3 flex items-center justify-between gap-4">
+              <figcaption className="portfolio-gallery-caption mt-3 flex items-center justify-between gap-4">
                 <span className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-black/42">
                   {String(index + 1).padStart(2, "0")} · {translate(image.category)}
                 </span>

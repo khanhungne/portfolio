@@ -66,3 +66,14 @@
     radial-gradient(circle at 12% 100%, rgb(245 186 164 / 8%), transparent 25rem) !important;
 }
 
+html[data-site-theme="light"] .developer-skills-wordmark {
+  color: rgb(17 17 17 / 3%);
+  -webkit-text-stroke-color: rgb(17 17 17 / 9%);
+}
+
+html[data-site-theme="light"] .developer-skill-card {
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 86%), rgb(255 255 255 / 42%)),
+    color-mix(in srgb, var(--site-surface) 92%, #dcefe5);
+  box-shadow: 0 1.35rem 3.5rem rgb(31 49 69 / 10%);
+}

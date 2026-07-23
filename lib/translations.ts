@@ -50,8 +50,12 @@ const vi: Record<string, string> = {
   "About / 01": "Giới thiệu / 01",
   "Backend developer building reliable systems.":
     "Lập trình viên backend xây dựng những hệ thống đáng tin cậy.",
+  "Backend engineer building secure, maintainable business systems.":
+    "Kỹ sư backend xây dựng hệ thống nghiệp vụ an toàn và dễ bảo trì.",
   "I’m a Backend / Full-stack Developer focused on C#, ASP.NET, SQL Server and Node.js. I build RESTful APIs, handle real-world business logic and create scalable, maintainable systems.":
     "Mình là lập trình viên Backend / Full-stack, tập trung vào C#, ASP.NET, SQL Server và Node.js. Mình xây dựng RESTful API, xử lý logic nghiệp vụ thực tế và phát triển các hệ thống dễ mở rộng, dễ bảo trì.",
+  "Backend-focused software engineer with production experience in C#/.NET, SQL Server, banking integrations and full-stack delivery. I design robust APIs, translate complex workflows into maintainable services and optimize data access for reliable performance.":
+    "Kỹ sư phần mềm định hướng backend, có kinh nghiệm thực tế với C#/.NET, SQL Server, tích hợp ngân hàng và phát triển full-stack. Mình thiết kế API vững chắc, chuyển hóa quy trình nghiệp vụ phức tạp thành dịch vụ dễ bảo trì và tối ưu truy cập dữ liệu để bảo đảm hiệu năng ổn định.",
   "Based in Vietnam": "Làm việc tại Việt Nam",
   "Available for opportunities": "Sẵn sàng cho cơ hội mới",
   "Backend focused": "Tập trung Backend",
@@ -64,6 +68,8 @@ const vi: Record<string, string> = {
   "Technical index / 02": "Năng lực kỹ thuật / 02",
   "Tools for dependable systems.": "Công cụ để xây dựng hệ thống bền vững.",
   "Software stack for dependable systems.": "Nền tảng phần mềm cho những hệ thống bền vững.",
+  "Technical capabilities across the delivery lifecycle.":
+    "Năng lực kỹ thuật xuyên suốt vòng đời phát triển sản phẩm.",
   "Engineering profile": "Hồ sơ kỹ thuật",
   "Core focus": "Trọng tâm",
   "Scalable systems": "Hệ thống có khả năng mở rộng",
@@ -72,10 +78,25 @@ const vi: Record<string, string> = {
   "Software Engineer": "Kỹ sư phần mềm",
   "Backend Developer": "Lập trình viên Backend",
   "Languages": "Ngôn ngữ lập trình",
+  "Programming Languages": "Ngôn ngữ lập trình",
+  "Strong foundations for type-safe backend development and modern web delivery.":
+    "Nền tảng vững chắc cho phát triển backend an toàn kiểu dữ liệu và ứng dụng web hiện đại.",
   "Backend": "Backend",
+  "Backend Engineering": "Kỹ thuật Backend",
+  "API and service development for business-critical workflows and integrations.":
+    "Phát triển API và dịch vụ cho các quy trình nghiệp vụ và tích hợp quan trọng.",
   "Frontend": "Frontend",
+  "Frontend Delivery": "Phát triển Frontend",
+  "Responsive, maintainable interfaces that connect cleanly to backend services.":
+    "Giao diện responsive, dễ bảo trì và kết nối mạch lạc với các dịch vụ backend.",
   "Database": "Cơ sở dữ liệu",
+  "Data & Persistence": "Dữ liệu & Lưu trữ",
+  "Relational data modeling, efficient access patterns and query optimization.":
+    "Mô hình hóa dữ liệu quan hệ, tổ chức truy cập hiệu quả và tối ưu truy vấn.",
   "Architecture & Engineering": "Kiến trúc & Kỹ thuật phần mềm",
+  "Architecture & Security": "Kiến trúc & Bảo mật",
+  "Maintainable application structure with explicit boundaries and secure access.":
+    "Cấu trúc ứng dụng dễ bảo trì với ranh giới rõ ràng và cơ chế truy cập an toàn.",
   "Open banking": "Ngân hàng mở",
   "Overview": "Tổng quan",
   "Transfers": "Chuyển tiền",
@@ -97,6 +118,8 @@ const vi: Record<string, string> = {
 
   "Selected work / 03": "Dự án tiêu biểu / 03",
   "Built around real constraints.": "Được xây dựng từ những yêu cầu thực tế.",
+  "Engineering work shaped by real constraints.":
+    "Sản phẩm kỹ thuật được định hình từ những ràng buộc thực tế.",
   "View case study": "Xem chi tiết dự án",
   "Private enterprise project": "Dự án doanh nghiệp bảo mật",
   "Enterprise Banking Integration": "Tích hợp ngân hàng doanh nghiệp",
@@ -134,6 +157,8 @@ const vi: Record<string, string> = {
 
   "Experience / 04": "Kinh nghiệm / 04",
   "Progress, measured in shipped work.": "Tiến bộ được đo bằng sản phẩm đã hoàn thành.",
+  "Experience measured in production outcomes.":
+    "Kinh nghiệm được chứng minh bằng kết quả trong môi trường production.",
   "work": "công việc",
   "education": "học vấn",
   "certificate": "chứng chỉ",
@@ -158,6 +183,7 @@ const vi: Record<string, string> = {
 
   "Contact / 05": "Liên hệ / 05",
   "Let’s build something reliable.": "Hãy cùng xây dựng điều gì đó đáng tin cậy.",
+  "Let’s build dependable software.": "Hãy cùng xây dựng phần mềm đáng tin cậy.",
   "Send email": "Gửi email",
   "Model portfolio": "Hồ sơ người mẫu",
   "Backend Developer & Model": "Lập trình viên Backend & Người mẫu",

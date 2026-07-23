@@ -14,8 +14,8 @@ export function ProjectVisual({
     return (
       <div
         className={cn(
-          "theme-static-art relative grid h-full min-h-64 grid-cols-[0.8fr_1.2fr] overflow-hidden bg-[#e9edf2] p-5 text-[#101319]",
-          large && "min-h-[28rem] p-8",
+          "project-visual theme-static-art relative grid h-full min-h-64 grid-cols-[0.8fr_1.2fr] overflow-hidden bg-[#e9edf2] p-5 text-[#101319]",
+          large && "project-visual--large min-h-[28rem] p-8",
         )}
         aria-label="Abstract banking platform interface mockup"
         role="img"
@@ -79,8 +79,8 @@ export function ProjectVisual({
     return (
       <div
         className={cn(
-          "theme-static-art relative h-full min-h-64 overflow-hidden bg-[#dfe8f7] p-5 text-[#0d1c31]",
-          large && "min-h-[28rem] p-8",
+          "project-visual theme-static-art relative h-full min-h-64 overflow-hidden bg-[#dfe8f7] p-5 text-[#0d1c31]",
+          large && "project-visual--large min-h-[28rem] p-8",
         )}
         aria-label="Responsive landing page mockup"
         role="img"
@@ -117,8 +117,8 @@ export function ProjectVisual({
   return (
     <div
       className={cn(
-        "theme-static-art relative h-full min-h-64 overflow-hidden bg-[#ded9cf] p-5 text-[#1a1815]",
-        large && "min-h-[28rem] p-8",
+        "project-visual theme-static-art relative h-full min-h-64 overflow-hidden bg-[#ded9cf] p-5 text-[#1a1815]",
+        large && "project-visual--large min-h-[28rem] p-8",
       )}
       aria-label="Blog management interface mockup"
       role="img"

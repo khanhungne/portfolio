@@ -6,7 +6,7 @@ import { T } from "@/components/common/PreferencesProvider";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group border-t border-white/15 py-8 md:grid md:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)] md:gap-10 lg:gap-16">
+    <article className="developer-project-card group border-t border-white/15 py-8 md:grid md:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)] md:gap-10 lg:gap-16">
       <Link
         href={`/developer/projects/${project.slug}`}
         className="relative block min-h-72 overflow-hidden rounded-[2rem] focus-visible:outline-dev-accent"
@@ -18,8 +18,8 @@ export function ProjectCard({ project }: { project: Project }) {
         <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-dev-accent transition-transform duration-500 group-hover:scale-x-100" />
       </Link>
 
-      <div className="flex flex-col pt-7 md:pt-0">
-        <div className="flex items-center justify-between gap-4">
+      <div className="developer-project-copy flex flex-col pt-7 md:pt-0">
+        <div className="developer-project-meta flex items-center justify-between gap-4">
           <p className="font-mono text-[0.6rem] uppercase tracking-[0.15em] text-dev-accent">
             {project.index} · <T text={project.category} />
           </p>

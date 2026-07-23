@@ -77,6 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       data-site-theme="dark"
       data-scroll-behavior="smooth"
       className={`${manrope.variable} ${cormorant.variable}`}
+      suppressHydrationWarning
     >
       <body>
         <PreferencesProvider>

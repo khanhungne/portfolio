@@ -12,7 +12,7 @@ export function ExperienceTimeline() {
           title={developerContent.experienceHeading}
           theme="developer"
         />
-        <div className="mt-20 lg:ml-[20%]">
+        <div className="developer-experience-list mt-20 lg:ml-[20%]">
           {experience.map((item, index) => (
             <FadeUp key={`${item.role}-${item.time}`}>
               <article className="relative grid border-t border-white/15 py-9 md:grid-cols-[10rem_1fr_1.2fr] md:gap-8">

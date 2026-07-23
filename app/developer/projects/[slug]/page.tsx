@@ -63,13 +63,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </header>
 
       <main id="main-content">
-        <section className="site-container pb-16 pt-20 md:pb-24 md:pt-28">
+        <section className="project-case-hero site-container pb-16 pt-20 md:pb-24 md:pt-28">
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div>
               <p className="eyebrow text-dev-accent">
                 <T text="Case study" /> · {project.index}
               </p>
-              <h1 className="mt-7 max-w-5xl text-balance text-[clamp(3.4rem,8vw,8rem)] font-semibold leading-[0.86] tracking-[-0.075em]">
+              <h1 className="project-case-title mt-7 max-w-5xl text-balance text-[clamp(3.4rem,8vw,8rem)] font-semibold leading-[0.86] tracking-[-0.075em]">
                 {project.title}
               </h1>
             </div>
@@ -83,11 +83,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
         </section>
 
-        <section className="site-container">
+        <section className="project-case-visual site-container">
           <ProjectVisual type={project.visual} large />
         </section>
 
-        <section className="section-space site-container">
+        <section className="project-case-content section-space site-container">
           <div className="grid gap-14 border-t border-white/15 pt-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
             <div>
               <p className="eyebrow text-dev-accent"><T text="Overview" /></p>
@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
           <Link
             href={`/developer/projects/${nextProject.slug}`}
-            className="group mt-28 flex items-end justify-between gap-6 border-y border-white/15 py-8"
+            className="project-case-next group mt-28 flex items-end justify-between gap-6 border-y border-white/15 py-8"
           >
             <span>
               <span className="eyebrow text-white/35"><T text="Next case study" /></span>

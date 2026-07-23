@@ -145,6 +145,14 @@ html[lang="vi"] .portfolio-hero--model .portfolio-hero-meta {
 }
 
 @media (max-width: 767px) {
+  .portfolio-header > div {
+    padding-inline: 1.25rem;
+  }
+
+  .portfolio-header-logo {
+    letter-spacing: 0.24em;
+  }
+
   .portfolio-hero {
     min-height: 100svh;
   }
@@ -175,13 +183,23 @@ html[lang="vi"] .portfolio-hero--model .portfolio-hero-meta {
 
   .portfolio-hero--model .portfolio-hero-inner {
     align-items: flex-start;
-    padding-top: clamp(3.5rem, 10vh, 5rem);
-    padding-bottom: 6rem;
+    padding-top: clamp(3rem, 8vh, 4.5rem);
+    padding-bottom: 5rem;
   }
 
   .portfolio-hero--model .portfolio-hero-title {
     max-width: 10ch;
-    font-size: clamp(2.75rem, 13vw, 4.5rem);
+    font-size: clamp(2.65rem, 12.5vw, 4.25rem);
+  }
+
+  .portfolio-hero--model .portfolio-hero-image {
+    object-position: 68% 34%;
+  }
+
+  .portfolio-hero-description {
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
   }
 
   html[lang="vi"] .developer-hero-title {
@@ -217,9 +235,203 @@ html[lang="vi"] .portfolio-hero--model .portfolio-hero-meta {
     border-radius: 2rem 2rem 0 0;
   }
 
+  .portfolio-next-panel--model {
+    padding-top: 3.5rem;
+  }
+
+  .portfolio-next-panel--model .portfolio-panel-title {
+    font-size: clamp(2.1rem, 10.5vw, 3.25rem);
+    line-height: 1.02;
+  }
+
+  .portfolio-gallery-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    margin-top: 2rem;
+    overflow-x: auto;
+    border-radius: 999px;
+    padding: 0.35rem;
+    scrollbar-width: none;
+  }
+
+  .portfolio-gallery-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio-gallery-filters button {
+    min-height: 2.35rem;
+    flex: 0 0 auto;
+    padding-inline: 0.85rem;
+    font-size: 0.58rem;
+  }
+
+  .portfolio-gallery-grid {
+    gap: 2.5rem;
+    margin-top: 2.25rem;
+  }
+
+  .portfolio-gallery-action {
+    border-radius: 1.35rem;
+    box-shadow: 0 1rem 2.75rem rgb(0 0 0 / 15%);
+  }
+
+  .portfolio-gallery-caption {
+    align-items: flex-start;
+    padding-inline: 0.15rem;
+  }
+
+  .portfolio-gallery-caption > :last-child {
+    max-width: 58%;
+    text-align: right;
+  }
+
+  .model-collaboration-card {
+    border-radius: 1.75rem;
+  }
+
+  .model-collaboration-copy {
+    padding: 1.75rem 1.5rem 2rem;
+  }
+
+  .model-collaboration-title {
+    max-width: 9ch;
+    margin-top: 1rem;
+    font-size: clamp(2.65rem, 13vw, 3.7rem);
+  }
+
+  .model-collaboration-description {
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .model-collaboration-item {
+    min-height: 4.75rem;
+    grid-template-columns: 1.75rem 1fr auto;
+    gap: 0.75rem;
+    padding-inline: 1rem;
+  }
+
+  .model-collaboration-interest {
+    font-size: 0.95rem;
+  }
+
   .model-collaboration-orbit {
     top: 2rem;
     right: -4rem;
+  }
+
+  .model-stats-grid {
+    gap: 0.65rem;
+  }
+
+  .model-stat-card {
+    min-height: 7.5rem;
+    border-radius: 1.15rem;
+    padding: 1rem;
+  }
+
+  .model-stat-card dd {
+    margin-top: 1.5rem;
+  }
+
+  .model-booking-grid {
+    gap: 0.65rem;
+  }
+
+  .model-action-link {
+    min-height: 5rem;
+    border-radius: 1.2rem;
+    padding: 1rem;
+  }
+
+  .model-action-link > span {
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .developer-project-list,
+  .developer-experience-list {
+    margin-top: 3rem;
+  }
+
+  .developer-project-card {
+    padding-block: 2rem;
+  }
+
+  .developer-project-meta {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .developer-project-copy h3 {
+    margin-top: 1.25rem;
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .developer-project-copy > p {
+    margin-top: 1rem;
+  }
+
+  .developer-contact-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .developer-contact-actions > a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .project-case-hero {
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+  }
+
+  .project-case-title {
+    margin-top: 1.25rem;
+    font-size: clamp(2.75rem, 14vw, 4.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.06em;
+  }
+
+  .project-visual--large {
+    min-height: 20rem;
+    padding: 1rem;
+  }
+
+  .project-case-content {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .project-case-next {
+    margin-top: 4.5rem;
+  }
+
+  .project-case-next > span {
+    min-width: 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  html[data-site-theme="dark"] .portfolio-gallery-image {
+    filter: grayscale(0);
+  }
+
+  .portfolio-gallery-action {
+    transform: none !important;
+  }
+
+  .portfolio-gallery-expand {
+    opacity: 0.9;
+    transform: none;
+  }
+
+  .portfolio-gallery-overlay {
+    display: none;
   }
 }
 

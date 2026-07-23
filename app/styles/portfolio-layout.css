@@ -206,3 +206,6 @@ html[data-site-theme="light"] .portfolio-gallery-image {
   filter: grayscale(0);
 }
 
+.portfolio-gallery-action:focus-visible .portfolio-gallery-image {
+  filter: grayscale(0);
+}

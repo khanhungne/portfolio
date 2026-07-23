@@ -11,11 +11,11 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePreferences } from "@/components/common/PreferencesProvider";
 import { personalInfo } from "@/data/personal";
 
-const AUTOPLAY_DELAY = 1000000;
+const AUTOPLAY_DELAY = 15000;
 
 const titleContainerVariants = {
   initial: {},
@@ -157,6 +157,7 @@ type VietnameseKey = keyof typeof viCopy;
 export function CinematicHero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
   const { locale, setTheme, theme } = usePreferences();
   const slide = slides[activeIndex];
@@ -201,7 +202,7 @@ export function CinematicHero() {
     <main
       id="main-content"
       data-locale={locale}
-      className="cinematic-home relative h-dvh min-h-0 overflow-hidden bg-[#020202] text-white"
+      className="cinematic-home relative flex min-h-svh flex-col overflow-x-hidden bg-[#020202] text-white md:h-dvh md:min-h-0 md:overflow-hidden"
     >
       <div className="absolute inset-0" aria-hidden="true">
         <AnimatePresence initial={false}>
@@ -231,7 +232,7 @@ export function CinematicHero() {
         <div className="cinematic-home__grain absolute inset-0" />
       </div>
 
-      <header className="relative z-30 flex h-[76px] shrink-0 items-center justify-between  px-6 sm:px-10 lg:mx-[90px] lg:h-[84px] lg:px-0">
+      <header className="cinematic-home__header relative z-30 flex h-[76px] shrink-0 items-center justify-between px-6 sm:px-10 lg:mx-[90px] lg:h-[84px] lg:px-0">
         <Link
           href="/"
           className="text-[0.68rem] font-semibold uppercase tracking-[0.3em] sm:text-xs"
@@ -304,13 +305,25 @@ export function CinematicHero() {
             exit={{ opacity: 0, y: -12 }}
           >
             <nav className="grid" aria-label="Mobile navigation">
-              <Link className="border-b border-white/12 py-4 text-2xl" href="/developer#about">
+              <Link
+                className="border-b border-white/12 py-4 text-2xl"
+                href="/developer#about"
+                onClick={() => setMenuOpen(false)}
+              >
                 {copy("About")}
               </Link>
-              <Link className="border-b border-white/12 py-4 text-2xl" href="/developer#projects">
+              <Link
+                className="border-b border-white/12 py-4 text-2xl"
+                href="/developer#projects"
+                onClick={() => setMenuOpen(false)}
+              >
                 {copy("Work")}
               </Link>
-              <a className="border-b border-white/12 py-4 text-2xl" href={`mailto:${personalInfo.email}`}>
+              <a
+                className="border-b border-white/12 py-4 text-2xl"
+                href={`mailto:${personalInfo.email}`}
+                onClick={() => setMenuOpen(false)}
+              >
                 {copy("Contact")}
               </a>
             </nav>
@@ -323,7 +336,22 @@ export function CinematicHero() {
         ) : null}
       </AnimatePresence>
 
-      <section className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden px-6 pb-7 pt-[clamp(3.25rem,9vh,8rem)] pr-24 sm:px-10 sm:pb-10 sm:pr-32 lg:mx-[90px] lg:px-0 lg:pb-[80px] lg:pr-0 lg:pt-[160px]">
+      <section
+        className="cinematic-home__content relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden px-6 pb-7 pt-[clamp(3.25rem,9vh,8rem)] pr-24 sm:px-10 sm:pb-10 sm:pr-32 lg:mx-[90px] lg:px-0 lg:pb-[80px] lg:pr-0 lg:pt-[160px]"
+        onTouchStart={(event) => {
+          touchStartX.current = event.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(event) => {
+          const startX = touchStartX.current;
+          const endX = event.changedTouches[0]?.clientX;
+          touchStartX.current = null;
+          if (startX == null || endX == null || menuOpen) return;
+          const delta = endX - startX;
+          if (Math.abs(delta) < 50) return;
+          if (delta > 0) previous();
+          else next();
+        }}
+      >
         <div className="cinematic-copy-frame w-full max-w-[70rem]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -437,7 +465,7 @@ export function CinematicHero() {
       </p>
 
       <aside
-        className="absolute right-5 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-3 sm:right-8 lg:right-14"
+        className="cinematic-slide-nav absolute right-5 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-3 sm:right-8 lg:right-14"
         aria-label="Slide navigation"
       >
         <p className="font-mono text-[0.62rem] tracking-[0.16em] text-white/75">
@@ -450,19 +478,14 @@ export function CinematicHero() {
             <button
               key={item.image}
               type="button"
-              className="group relative h-9 w-8 rounded-full"
+              className="cinematic-slide-dot group relative h-9 w-8 rounded-full"
               onClick={() => goTo(index)}
               aria-label={`${copy("Go to slide")} ${index + 1}`}
               aria-current={index === activeIndex ? "true" : undefined}
             >
-              <span className="absolute bottom-0 left-1/2 h-full w-px -translate-x-1/2 rounded-full bg-white/35 transition-colors group-hover:bg-white/75" />
+              <span className="cinematic-slide-track absolute bottom-0 left-1/2 h-full w-px -translate-x-1/2 rounded-full bg-white/35 transition-colors group-hover:bg-white/75" />
               {index === activeIndex ? (
-                <motion.span
-                  className="cinematic-accent-bg absolute left-1/2 top-0 h-full w-0.5 origin-top -translate-x-1/2 rounded-full"
-                  initial={{ scaleY: 0 }}
-                  animate={{ scaleY: 1 }}
-                  transition={{ duration: reducedMotion ? 0 : AUTOPLAY_DELAY / 1000, ease: "linear" }}
-                />
+                <span className="cinematic-slide-progress cinematic-accent-bg absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 rounded-full" />
               ) : null}
             </button>
           ))}

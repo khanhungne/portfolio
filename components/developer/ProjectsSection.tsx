@@ -12,7 +12,7 @@ export function ProjectsSection() {
           title={developerContent.projectsHeading}
           theme="developer"
         />
-        <div className="mt-20">
+        <div className="developer-project-list mt-20">
           {projects.map((project) => (
             <FadeUp key={project.slug}>
               <ProjectCard project={project} />
