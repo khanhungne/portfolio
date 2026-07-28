@@ -416,30 +416,7 @@ export function CinematicHero() {
                 {copy(slide.detail)}
               </motion.p>
 
-              <div className="cinematic-slide-intro mt-10 max-w-2xl sm:mt-12">
-                <span className="cinematic-accent-bg mb-5 block h-px w-7" />
-                <motion.p
-                  className="cinematic-slide-kicker text-2xl font-medium tracking-[-0.025em] sm:text-[1.7rem]"
-                  initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: reducedMotion ? 0 : 0.42, duration: 0.42 }}
-                >
-                  {copy(slide.kicker)}
-                </motion.p>
-                <motion.p
-                  className="cinematic-slide-body mt-3 text-sm leading-6 text-white/76 sm:text-base"
-                  initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: reducedMotion ? 0 : 0.5, duration: 0.42 }}
-                >
-                  {copy(slide.body)}
-                </motion.p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-          <nav className="cinematic-portfolio-nav mt-[3.5rem] flex max-w-none flex-wrap items-center gap-3 sm:mt-[4rem]" aria-label="Portfolio">
+          <nav className="cinematic-portfolio-nav mt-[3rem] flex max-w-none flex-wrap items-center gap-3 sm:mt-[3rem]" aria-label="Portfolio">
             <Link className="cinematic-portfolio-link group rounded-2xl" href="/developer">
               <span className="flex items-center gap-5">
                   {/* <span className="cinematic-portfolio-index">01</span> */}
@@ -457,6 +434,30 @@ export function CinematicHero() {
                 <ArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1" size={17} />
               </Link>
           </nav>
+              {/* <div className="cinematic-slide-intro mt-10 max-w-2xl sm:mt-12">
+                <span className="cinematic-accent-bg mb-5 block h-px w-7" />
+                <motion.p
+                  className="cinematic-slide-kicker text-2xl font-medium tracking-[-0.025em] sm:text-[1.7rem]"
+                  initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: reducedMotion ? 0 : 0.42, duration: 0.42 }}
+                >
+                  {copy(slide.kicker)}
+                </motion.p>
+                <motion.p
+                  className="cinematic-slide-body mt-3 text-sm leading-6 text-white/76 sm:text-base"
+                  initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: reducedMotion ? 0 : 0.5, duration: 0.42 }}
+                >
+                  {copy(slide.body)}
+                </motion.p>
+              </div> */}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+
 
         </section>
 
