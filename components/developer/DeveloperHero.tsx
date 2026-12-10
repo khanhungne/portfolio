@@ -12,19 +12,7 @@ export function DeveloperHero() {
       <div className="developer-hero-wash developer-hero-wash--mint" aria-hidden="true" />
 
       <div className="site-container relative flex flex-col py-5 lg:py-4">
-        <div className="developer-profile-stage relative flex flex-1 items-center justify-center py-8 lg:py-4">
-          <svg className="developer-hero-cross" viewBox="-200 -140 400 280" aria-hidden="true" focusable="false">
-            <defs>
-              <g id="dev-cross-arm">
-                <path d="M0 5 C-5 -25 -7 -57 -19 -70 C-25 -76 -33 -75 -36 -69 C-43 -85 -29 -98 -17 -89 C-13 -86 -11 -81 -10 -77 C-9 -95 -5 -111 0 -126 C5 -111 9 -95 10 -77 C11 -81 13 -86 17 -89 C29 -98 43 -85 36 -69 C33 -75 25 -76 19 -70 C7 -57 5 -25 0 5Z" />
-                <path d="M0 -10 Q-1 -75 0 -113" fill="none" stroke="var(--site-bg)" strokeWidth="1.6" />
-              </g>
-            </defs>
-            <use href="#dev-cross-arm" />
-            <use href="#dev-cross-arm" transform="rotate(180)" />
-            <use href="#dev-cross-arm" transform="scale(1.54 1) rotate(90)" />
-            <use href="#dev-cross-arm" transform="scale(1.54 1) rotate(270)" />
-          </svg>
+        <div className="developer-profile-stage relative flex flex-1 flex-col items-center justify-center py-8 lg:py-4">
           <div className="developer-floating-icons" aria-hidden="true">
             <span className="developer-floating-icon"><Braces size={15} /></span>
             <span className="developer-floating-icon"><Database size={14} /></span>
@@ -33,6 +21,18 @@ export function DeveloperHero() {
           </div>
 
           <FadeUp delay={0.04} className="developer-portrait-wrap relative">
+            <svg className="developer-hero-cross" viewBox="-200 -140 400 280" aria-hidden="true" focusable="false">
+              <defs>
+                <g id="dev-cross-arm">
+                  <path d="M0 5 C-5 -25 -7 -57 -19 -70 C-25 -76 -33 -75 -36 -69 C-43 -85 -29 -98 -17 -89 C-13 -86 -11 -81 -10 -77 C-9 -95 -5 -111 0 -126 C5 -111 9 -95 10 -77 C11 -81 13 -86 17 -89 C29 -98 43 -85 36 -69 C33 -75 25 -76 19 -70 C7 -57 5 -25 0 5Z" />
+                  <path d="M0 -10 Q-1 -75 0 -113" fill="none" stroke="var(--site-bg)" strokeWidth="1.6" />
+                </g>
+              </defs>
+              <use href="#dev-cross-arm" />
+              <use href="#dev-cross-arm" transform="rotate(180)" />
+              <use href="#dev-cross-arm" transform="scale(1.54 1) rotate(90)" />
+              <use href="#dev-cross-arm" transform="scale(1.54 1) rotate(270)" />
+            </svg>
             <div className="developer-portrait relative overflow-hidden">
               <Image
                 src="/images/model/real-05.webp"
