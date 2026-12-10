@@ -78,13 +78,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <T text="Category / Role" />
               </p>
               <p className="mt-3 text-lg tracking-[-0.03em]"><T text={project.category} /></p>
-              <p className="mt-1 text-sm text-white/50"><T text={project.role} /></p>
+              <p className="mt-1 text-sm text-white/50"><T text={project.role} /> · {project.period}</p>
             </div>
           </div>
         </section>
 
         <section className="project-case-visual site-container">
-          <ProjectVisual type={project.visual} large />
+          <ProjectVisual project={project} />
         </section>
 
         <section className="project-case-content section-space site-container">

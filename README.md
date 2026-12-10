@@ -112,7 +112,7 @@ Edit the `experience` array in `data/experience.ts`. Entries support `work`, `ed
 The downloadable CV is:
 
 ```text
-public/documents/NguyenKhanhHung_BackendDeveloper_NET.pdf
+public/documents/NguyenKhanhHung.pdf
 ```
 
 If the filename changes, update `cvPath` in `data/personal.ts`.

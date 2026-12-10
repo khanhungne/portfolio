@@ -1,43 +1,14 @@
-.developer-hero-plus {
+.developer-hero-cross {
   position: absolute;
   z-index: 0;
   top: 46.5%;
   left: 50%;
-  width: min(78vw, 72rem);
-  height: min(82vh, 48rem);
-  overflow: visible;
-  color: transparent;
-  font-size: 0;
+  width: min(94vw, 72rem);
+  height: auto;
+  fill: currentColor;
+  color: color-mix(in srgb, var(--site-fg) 26%, var(--site-bg));
   pointer-events: none;
   transform: translate(-50%, -50%);
-  user-select: none;
-}
-
-.developer-hero-plus::before,
-.developer-hero-plus::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 999px;
-  background: var(--color-dev-accent);
-  content: "";
-  opacity: 0.09;
-  transform: translate(-50%, -50%);
-}
-
-.developer-hero-plus::before {
-  width: 100%;
-  height: clamp(1.75rem, 3.2vw, 3.25rem);
-}
-
-.developer-hero-plus::after {
-  width: clamp(1.75rem, 3.2vw, 3.25rem);
-  height: 100%;
-}
-
-html[data-site-theme="dark"] .developer-hero-plus::before,
-html[data-site-theme="dark"] .developer-hero-plus::after {
-  opacity: 0.14;
 }
 
 .developer-floating-icons {
@@ -128,14 +99,6 @@ html[data-site-theme="dark"] .developer-hero-plus::after {
 }
 
 @media (max-width: 639px) {
-  .developer-page-shell::before {
-    opacity: 0.06;
-  }
-
-  html[data-site-theme="light"] .developer-page-shell::before {
-    opacity: 0.11;
-  }
-
   .developer-profile-stage {
     min-height: 30rem;
     padding-top: 1.75rem;
@@ -160,8 +123,8 @@ html[data-site-theme="dark"] .developer-hero-plus::after {
     flex-wrap: wrap;
     gap: 0.55rem 0.8rem;
     margin-inline: auto;
-    margin-top: 1.75rem;
-    font-size: 0.58rem;
+    margin-top: 1rem;
+    font-size: 0.68rem;
     line-height: 1.6;
   }
 
@@ -172,11 +135,6 @@ html[data-site-theme="dark"] .developer-hero-plus::after {
   .developer-text-cta,
   .developer-solid-cta {
     width: 100%;
-  }
-
-  .developer-hero-plus {
-    width: 125vw;
-    height: 32rem;
   }
 
   .developer-floating-icon {

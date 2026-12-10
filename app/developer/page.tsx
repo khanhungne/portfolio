@@ -9,14 +9,14 @@ import { SkillsSection } from "@/components/developer/SkillsSection";
 import { developerNavigation } from "@/data/navigation";
 
 export const metadata: Metadata = {
-  title: "Nguyễn Khánh Hưng — Backend Developer",
+  title: "Nguyễn Khánh Hưng — Full-stack Developer",
   description:
     "Backend and Full-stack Developer portfolio of Nguyễn Khánh Hưng, focused on C#, ASP.NET, SQL Server, Node.js and reliable business systems.",
   alternates: { canonical: "/developer" },
   openGraph: {
-    title: "Nguyễn Khánh Hưng — Backend Developer",
+    title: "Nguyễn Khánh Hưng — Full-stack Developer",
     description:
-      "Selected backend, full-stack and responsive web development work by Nguyễn Khánh Hưng.",
+      "Banking integrations, CRM workflows and full-stack applications by Nguyễn Khánh Hưng.",
     url: "/developer",
     images: ["/images/model/real-05.webp"],
   },
@@ -33,8 +33,8 @@ export default function DeveloperPage() {
       />
       <main id="main-content">
         <DeveloperHero />
-        <SkillsSection />
         <ProjectsSection />
+        <SkillsSection />
         <ExperienceTimeline />
         <DeveloperContact />
       </main>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 204" font-family="Segoe UI,Arial,sans-serif">
+<rect x="0" y="0" width="520" height="204" rx="0" fill="#e7dac5"/>
+<rect x="43" y="22" width="345" height="153" rx="7" fill="#343831"/>
+<rect x="50" y="29" width="331" height="138" rx="2" fill="#fbf9ef"/>
+<rect x="28" y="175" width="375" height="7" rx="3" fill="#707368"/>
+<text x="63" y="49" font-size="13" font-weight="700" fill="#334137">Tasken</text>
+<text x="64" y="89" font-size="23" font-weight="650" fill="#253d30">Công việc</text>
+<text x="64" y="114" font-size="23" font-weight="650" fill="#253d30">một nơi.</text>
+<rect x="65" y="131" width="68" height="13" rx="5" fill="#47634b"/>
+<path d="M210 150 L253 67 L288 126 L319 82 L368 150 Z" fill="#94ae83"/>
+<path d="M238 151 L285 96 L334 151 Z" fill="#5b795d"/>
+<rect x="350" y="57" width="102" height="132" rx="12" fill="#313833"/>
+<rect x="355" y="62" width="92" height="122" rx="8" fill="#faf8ed"/>
+<text x="363" y="85" font-size="12" font-weight="650" fill="#354c39">Tasken</text>
+<text x="363" y="110" font-size="14" font-weight="500" fill="#233239">Công việc</text>
+<path d="M359 163 L382 125 L400 149 L417 118 L442 163 Z" fill="#89a47e"/>
+<rect x="365" y="170" width="39" height="5" rx="2" fill="#45614c"/>
+</svg>

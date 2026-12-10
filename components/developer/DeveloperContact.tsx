@@ -10,8 +10,6 @@ import { T } from "@/components/common/PreferencesProvider";
 export function DeveloperContact() {
   return (
     <section id="contact" className="developer-flow-section developer-flow-section--contact section-space relative overflow-hidden bg-dev-bg">
-      <div className="absolute right-[-8vw] top-[-8vw] size-[34vw] min-h-80 min-w-80 rounded-full border border-dev-accent/15" aria-hidden="true" />
-      <div className="absolute right-[2vw] top-[2vw] size-[18vw] min-h-44 min-w-44 rounded-full border border-dev-accent/15" aria-hidden="true" />
       <div className="site-container relative">
         <SectionHeading
           title={developerContent.contactHeading}
