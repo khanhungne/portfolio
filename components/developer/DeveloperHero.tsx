@@ -3,33 +3,34 @@ import Image from "next/image";
 import Link from "next/link";
 import { FadeUp } from "@/components/common/Animated";
 import { T } from "@/components/common/PreferencesProvider";
-import { developerContent } from "@/data/developer";
 import { personalInfo } from "@/data/personal";
 
 export function DeveloperHero() {
   return (
-    <section id="about" className="developer-hero relative min-h-dvh overflow-hidden pt-16 lg:pt-[72px]">
+    <section id="about" className="developer-hero relative overflow-hidden pt-16 lg:pt-[72px]">
       <div className="developer-hero-wash developer-hero-wash--rose" aria-hidden="true" />
       <div className="developer-hero-wash developer-hero-wash--mint" aria-hidden="true" />
 
-      <div className="site-container relative flex min-h-[calc(100dvh-64px)] flex-col py-8 lg:min-h-[calc(100dvh-72px)] lg:py-5">
+      <div className="site-container relative flex flex-col py-5 lg:py-4">
         <div className="developer-profile-stage relative flex flex-1 items-center justify-center py-8 lg:py-4">
-          <div className="developer-hero-plus" aria-hidden="true">+</div>
+          <svg className="developer-hero-cross" viewBox="-200 -140 400 280" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="dev-cross-arm">
+                <path d="M0 5 C-5 -25 -7 -57 -19 -70 C-25 -76 -33 -75 -36 -69 C-43 -85 -29 -98 -17 -89 C-13 -86 -11 -81 -10 -77 C-9 -95 -5 -111 0 -126 C5 -111 9 -95 10 -77 C11 -81 13 -86 17 -89 C29 -98 43 -85 36 -69 C33 -75 25 -76 19 -70 C7 -57 5 -25 0 5Z" />
+                <path d="M0 -10 Q-1 -75 0 -113" fill="none" stroke="var(--site-bg)" strokeWidth="1.6" />
+              </g>
+            </defs>
+            <use href="#dev-cross-arm" />
+            <use href="#dev-cross-arm" transform="rotate(180)" />
+            <use href="#dev-cross-arm" transform="scale(1.54 1) rotate(90)" />
+            <use href="#dev-cross-arm" transform="scale(1.54 1) rotate(270)" />
+          </svg>
           <div className="developer-floating-icons" aria-hidden="true">
             <span className="developer-floating-icon"><Braces size={15} /></span>
             <span className="developer-floating-icon"><Database size={14} /></span>
             <span className="developer-floating-icon"><Code2 size={15} /></span>
             <span className="developer-floating-icon"><Boxes size={14} /></span>
           </div>
-
-          <FadeUp delay={0.08} className="developer-hero-intro hidden lg:block">
-            <p className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-dev-accent">
-              <T text="Engineering profile" />
-            </p>
-            <p className="mt-4 max-w-[17rem] text-pretty text-[clamp(1.25rem,1.8vw,1.8rem)] font-semibold leading-[1.16] tracking-[-0.035em]">
-              <T text={developerContent.heading} />
-            </p>
-          </FadeUp>
 
           <FadeUp delay={0.04} className="developer-portrait-wrap relative">
             <div className="developer-portrait relative overflow-hidden">
@@ -59,15 +60,6 @@ export function DeveloperHero() {
               />
               <circle className="developer-cord-node" cx="535" cy="86" r="7" />
             </svg>
-          </FadeUp>
-
-          <FadeUp delay={0.12} className="developer-hero-code-note hidden lg:block">
-            <span className="font-mono text-[0.56rem] uppercase tracking-[0.16em] text-white/42">
-              <T text="Core focus" />
-            </span>
-            <strong><T text="Scalable systems" /></strong>
-            <strong><T text="Clean architecture" /></strong>
-            <strong><T text="Reliable software" /></strong>
           </FadeUp>
 
           <FadeUp delay={0.14} className="developer-name-lockup">

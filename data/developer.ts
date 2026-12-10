@@ -8,10 +8,10 @@ export type SkillGroup = {
 export const developerContent = {
   heading: "Backend engineer building secure, maintainable business systems.",
   description:
-    "Backend-focused software engineer with production experience in C#/.NET, SQL Server, banking integrations and full-stack delivery. I design robust APIs, translate complex workflows into maintainable services and optimize data access for reliable performance.",
-  skillsHeading: "Technical capabilities across the delivery lifecycle.",
-  projectsHeading: "Engineering work shaped by real constraints.",
-  experienceHeading: "Experience measured in production outcomes.",
+    "My stack spans C# and ASP.NET Core for services, SQL Server for relational data, and React for web interfaces.",
+  skillsHeading: "Technical skills",
+  projectsHeading: "Selected projects",
+  experienceHeading: "Experience and education",
   contactHeading: "Let’s build dependable software.",
 } as const;
 
@@ -33,7 +33,7 @@ export const skillGroups: SkillGroup[] = [
       "ASP.NET MVC",
       "REST API Design",
       "Node.js",
-      "Express.js",
+      "Middleware",
     ],
   },
   {
@@ -43,6 +43,8 @@ export const skillGroups: SkillGroup[] = [
       "Relational data modeling, efficient access patterns and query optimization.",
     items: [
       "SQL Server",
+      "MongoDB",
+      "Code First & Migrations",
       "Entity Framework Core",
       "LINQ",
       "Query Optimization",
@@ -55,9 +57,6 @@ export const skillGroups: SkillGroup[] = [
       "Responsive, maintainable interfaces that connect cleanly to backend services.",
     items: [
       "React",
-      "Next.js",
-      "Nuxt",
-      "Tailwind CSS",
       "Ant Design",
       "HTML",
       "CSS",
@@ -70,10 +69,15 @@ export const skillGroups: SkillGroup[] = [
       "Maintainable application structure with explicit boundaries and secure access.",
     items: [
       "Clean Architecture",
-      "SOLID",
+      "JWT",
       "Dependency Injection",
-      "Async Programming",
       "Authentication & RBAC",
     ],
+  },
+  {
+    index: "06",
+    title: "Development tools",
+    description: "Version control, API testing and containerization.",
+    items: ["Git", "GitHub", "Sourcetree", "Postman", "Docker"],
   },
 ];

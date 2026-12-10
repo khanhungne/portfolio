@@ -12,17 +12,16 @@ export function ExperienceTimeline() {
           title={developerContent.experienceHeading}
           theme="developer"
         />
-        <div className="developer-experience-list mt-20 lg:ml-[20%]">
-          {experience.map((item, index) => (
+        <div className="developer-experience-list mt-10">
+          {experience.map((item) => (
             <FadeUp key={`${item.role}-${item.time}`}>
               <article className="relative grid border-t border-white/15 py-9 md:grid-cols-[10rem_1fr_1.2fr] md:gap-8">
-                <span className="absolute -left-7 top-10 hidden size-2 rounded-full bg-dev-accent md:block" aria-hidden="true" />
                 <p className="font-mono text-[0.62rem] uppercase tracking-[0.13em] text-dev-accent">
                   {item.time}
                 </p>
                 <div className="mt-5 md:mt-0">
                   <p className="font-mono text-[0.55rem] uppercase tracking-[0.15em] text-white/35">
-                    <T text={item.type} /> · 0{index + 1}
+                    <T text={item.type} />
                   </p>
                   <h3 className="mt-2 text-2xl font-semibold tracking-[-0.045em]">
                     <T text={item.role} />

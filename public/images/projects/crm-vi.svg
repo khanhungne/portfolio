@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 204" font-family="Segoe UI,Arial,sans-serif">
+<rect x="0" y="0" width="520" height="204" rx="0" fill="#c5ccdf"/>
+<rect x="22" y="19" width="476" height="170" rx="7" fill="#f9fafd"/>
+<text x="38" y="50" font-size="21" font-weight="650" fill="#29344d">Quy trình bán hàng</text>
+<text x="389" y="48" font-size="13" font-weight="500" fill="#5a6478">CRM / Sales</text>
+<rect x="37" y="66" width="143" height="107" rx="4" fill="#e9ebf2"/>
+<rect x="37" y="66" width="143" height="4" rx="0" fill="#687fa6"/>
+<text x="45" y="91" font-size="14" font-weight="600" fill="#344059">Liên hệ mới</text>
+<rect x="44" y="101" width="129" height="59" rx="4" fill="white"/>
+<text x="52" y="125" font-size="14" font-weight="500" fill="#233239">An Studio</text>
+<rect x="52" y="137" width="52" height="4" rx="2" fill="#cbd0d8"/>
+<rect x="52" y="146" width="34" height="3" rx="1" fill="#e0e3e9"/>
+<rect x="188" y="66" width="143" height="107" rx="4" fill="#e9ebf2"/>
+<rect x="188" y="66" width="143" height="4" rx="0" fill="#aa8966"/>
+<text x="196" y="91" font-size="14" font-weight="600" fill="#344059">Đang tư vấn</text>
+<rect x="195" y="101" width="129" height="59" rx="4" fill="white"/>
+<text x="203" y="125" font-size="14" font-weight="500" fill="#233239">Mộc Design</text>
+<rect x="203" y="137" width="52" height="4" rx="2" fill="#cbd0d8"/>
+<rect x="203" y="146" width="34" height="3" rx="1" fill="#e0e3e9"/>
+<rect x="339" y="66" width="143" height="107" rx="4" fill="#e9ebf2"/>
+<rect x="339" y="66" width="143" height="4" rx="0" fill="#658c77"/>
+<text x="347" y="91" font-size="14" font-weight="600" fill="#344059">Cơ hội</text>
+<rect x="346" y="101" width="129" height="59" rx="4" fill="white"/>
+<text x="354" y="125" font-size="14" font-weight="500" fill="#233239">May House</text>
+<rect x="354" y="137" width="52" height="4" rx="2" fill="#cbd0d8"/>
+<rect x="354" y="146" width="34" height="3" rx="1" fill="#e0e3e9"/>
+</svg>

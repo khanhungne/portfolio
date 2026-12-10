@@ -9,7 +9,7 @@ export const personalInfo = {
   tiktok: "https://www.tiktok.com/@khanhunzy",
   tagline: "Logic in code. Presence in frame.",
   statement: "Two worlds. One identity.",
-  cvPath: "/documents/NguyenKhanhHung_BackendDeveloper_NET.pdf",
+  cvPath: "/documents/NguyenKhanhHung.pdf",
 } as const;
 
 export const siteConfig = {
